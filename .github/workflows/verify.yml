@@ -15,9 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - name: Install pytest
-        run: pip install pytest==9.1.1
-      - name: Run every example, quiz, solution and mutant (PL + EN) and compare js/data
+      - name: Run every example, quiz, solution and buggy version in KapiAlgo + C++/C#/Java/Python engines (PL + EN)
         run: node tools/build.js --check
       - name: Single-file build
         run: node tools/bundle.js

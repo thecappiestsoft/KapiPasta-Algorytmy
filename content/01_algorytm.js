@@ -191,6 +191,14 @@ main
 
 main
     print(nwd(48, 18))`, 'r: int = a % b', 'r: int = b % a', T('Resztę liczymy z dzielenia a przez b: <code>a mod b</code>.', 'The remainder is a divided by b: <code>a mod b</code>.')),
+        FN(3, T('Napisz funkcję <code>nww</code>: najmniejsza wspólna wielokrotność a i b (≥ 1), korzystając z NWD liczonego w funkcji (algorytm Euklidesa).', 'Write <code>nww</code>: the least common multiple of a and b (≥ 1), using a GCD computed in the function (Euclid).'), `func nww(a: int, b: int) -> long
+    x: int = a
+    y: int = b
+    while y != 0
+        r: int = x % y
+        x = y
+        y = r
+    return long(a) / x * b`, 'nww', [[4, 6], [7, 5], [12, 36], [1, 1], [100000, 99999]]),
       ],
     }),
     LES('alg-problem', T('Od problemu do programu', 'From a problem to a program'), {
@@ -293,6 +301,30 @@ main
         s += n % 10
         n = n / 10
     return s`, 'suma_cyfr', [[123], [0], [9], [1005], [99999]]),
+        FN(3, T('Napisz funkcję <code>ile_cyfr</code>: liczba cyfr liczby n ≥ 0 (dla 0 wynik 1).', 'Write <code>ile_cyfr</code>: the number of digits of n ≥ 0 (1 for 0).'), `func ile_cyfr(n: int) -> int
+    k: int = 1
+    while n >= 10
+        n = n / 10
+        k += 1
+    return k`, 'ile_cyfr', [[0], [7], [10], [12345], [1000000]]),
+        FN(3, T('Napisz funkcję <code>odwrocona</code>: liczba n ≥ 0 zapisana od tyłu (np. 1230 → 321).', 'Write <code>odwrocona</code>: n ≥ 0 written backwards (e.g. 1230 → 321).'), `func odwrocona(n: int) -> int
+    w: int = 0
+    while n > 0
+        w = w * 10 + n % 10
+        n = n / 10
+    return w`, 'odwrocona', [[1230], [7], [0], [12345]]),
+        PROG(3, T('Wczytaj n, potem n liczb (każda w osobnej linii) i wypisz w dwóch liniach: najmniejszą i największą z nich (n ≥ 1).', 'Read n, then n numbers (one per line) and print on two lines: the smallest and the largest (n ≥ 1).'), `main
+    n: int = read_int()
+    mn: int = read_int()
+    mx: int = mn
+    for i from 2 to n
+        x: int = read_int()
+        if x < mn
+            mn = x
+        if x > mx
+            mx = x
+    print(mn)
+    print(mx)`, ['5\n4\n-2\n9\n0\n7\n', '1\n5\n', '3\n3\n3\n3\n']),
       ],
     }),
   ],

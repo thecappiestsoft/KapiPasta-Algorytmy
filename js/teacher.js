@@ -170,7 +170,7 @@ async function teacherAct(act, a, el) {
     case 'tpaste': addStudentCodes([document.getElementById('tpaste').value]); break;
     case 'tcsv': {
       const csv = csvExport();
-      if (canSave()) { try { await saveFile(`kapipasta-testy-${S.course}-klasa-${todayStr()}.csv`, csv, 'text/csv'); toast('✔ ' + tr('saved')); return; } catch (e) { if (e && e.code === 'declined') return; } }
+      if (canSave()) { try { await saveFile(`kapipasta-algorytmy-${S.course}-klasa-${todayStr()}.csv`, csv, 'text/csv'); toast('✔ ' + tr('saved')); return; } catch (e) { if (e && e.code === 'declined') return; } }
       modal(`<div class="mh">${tr('tCsv')}<button class="btn sm ghost" data-act="close">✕</button></div><div class="mb"><p class="muted">${tr('dlNo')}</p><div class="codeout" id="csvout" style="white-space:pre;max-height:300px">${esc(csv)}</div><div class="row-btns"><button class="btn pri" data-act="copy" data-src="csvout">${tr('copyCode')}</button></div></div>`);
       break; }
   }

@@ -179,11 +179,11 @@ ${P.trace && P.trace.cut ? `<div class="muted" style="font-size:12px">${W.cut}</
     const vis = g.vis && all[g.vis] ? all[g.vis].v : null; const dist = g.dist && all[g.dist] ? all[g.dist].v : null;
     const cur = g.cur && all[g.cur] ? all[g.cur].v : null;
     const used = new Set(acc.filter(a => a.a === g.m).map(a => a.i.join(',')));
-    let e = '';
+    let e = ''; const weighted = g.weights === true || (g.weights !== false && m.some(r => r.some(x => typeof x === 'number' && x > 1)));
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
       if (!m[i][j] || (j < i && m[j][i] === m[i][j] && !g.directed)) continue;
       const [x1, y1] = pos(i), [x2, y2] = pos(j); const on = used.has(i + ',' + j) || used.has(j + ',' + i);
-      e += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="ge ${on ? 'on' : ''}"/>${g.weights !== false && m[i][j] !== 1 ? `<text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 3}" class="gw">${m[i][j]}</text>` : ''}`;
+      e += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="ge ${on ? 'on' : ''}"/>${weighted ? `<text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 3}" class="gw">${m[i][j]}</text>` : ''}`;
     }
     const nodes = m.map((_, i) => { const [x, y] = pos(i); const v = vis && (vis[i] === true || vis[i] === 1); return `<g class="gn ${v ? 'vis' : ''} ${cur === i ? 'cur' : ''}"><circle cx="${x}" cy="${y}" r="17"/><text x="${x}" y="${y + 5}">${names[i] || i}</text>${dist ? `<text x="${x}" y="${y + 32}" class="gd">${dist[i] >= 1000000 ? '∞' : dist[i]}</text>` : ''}</g>`; }).join('');
     return `<svg class="ap-graph" viewBox="0 0 300 290" width="300" height="290">${e}${nodes}</svg>` + Object.entries(all).filter(([k, x]) => Array.isArray(x.v) && !Array.isArray(x.v[0]) && k !== g.m).map(([k, x]) => `<div class="ap-arr"><div class="ap-an">${esc(k)}</div><div class="cells">${x.v.map((v, i) => `<div class="cell"><b>${v >= 1000000 ? '∞' : esc(show(v))}</b><small>${names[i] || i}</small></div>`).join('')}</div></div>`).join('');
