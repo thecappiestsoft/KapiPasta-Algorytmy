@@ -128,6 +128,7 @@
     lenOf(a, ctx) {
       const L = this.L, s = strip(a); const t = s.ty;
       if (L === 'py') return [`len(${this.E(a)[0]})`, PREC.post];
+      if (t === 'string' && L === 'cpp' && ctx === 'arith') return ['(int)' + this.P1(a, PREC.post) + '.length()', PREC.un];
       if (t === 'string') return [this.P1(a, PREC.post) + (L === 'cs' ? '.Length' : '.length()'), PREC.post];
       // tablica: len(g[i]) dla 2D w C# -> GetLength(1)
       if (L === 'cs' && s.k === 'idx' && dimsOf(strip(s.o).ty || '') === 2) return [this.P1(s.o, PREC.post) + '.GetLength(1)', PREC.post];
