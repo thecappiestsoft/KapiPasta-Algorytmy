@@ -56,12 +56,8 @@ const todayStr = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth()
 const stageTasks = L => L.tasks.filter(t => t.l <= S.stage);
 const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/Ł/g, 'L').split(/[^A-Za-z0-9]+/).filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join('').slice(0, 26);
 const snake = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/Ł/g, 'L').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).join('_').slice(0, 28);
-function fname(ci, li, L) {
-  const n = String(li + 1).padStart(2, '0');
-  if (S.course === 'py') return `${n}_${snake(L.title)}.py`;
-  if (S.course === 'java') return `Lekcja${n}${slug(L.title)}.java`;
-  if (S.course === 'cs') return `Lekcja${n}${slug(L.title)}.cs`;
-  return `lekcja${n}_${snake(L.title)}.cpp`;
+function fname(ci, li, L) { // nazwa lekcji w drzewie projektu, kartach i ścieżce: „1. Romb: maksimum, moduł, parzystość”
+  return `${li + 1}. ${L.title}`;
 }
 const chName = ch => ch.name[S.theme] || ch.name.neutral;
 const chIcon = ch => (typeof ch.icon === 'string' ? ch.icon : ch.icon[S.theme] || ch.icon.neutral || '📁');
@@ -530,7 +526,7 @@ function tabsHtml() {
   const C = course();
   const t = [`<button class="tab ${V.view === 'welcome' ? 'on' : ''}" data-act="go" data-a="welcome">🏠 ${S.lang === 'pl' ? 'Strona startowa' : 'Start Page'}</button>`];
   V.tabs.forEach(k => { const [ci, li] = k.split(':').map(Number); const L = C[ci] && C[ci].lessons[li]; if (!L) return; const on = V.view === 'lesson' && V.ci === ci && V.li === li;
-    t.push(`<button class="tab ${on ? 'on' : ''}" data-act="lesson" data-a="${k}">${fileIco('.' + CINFO[S.course].ext)}${fname(ci, li, L)}<span class="x" data-act="closetab" data-a="${k}">✕</span></button>`); });
+    t.push(`<button class="tab ${on ? 'on' : ''}" data-act="lesson" data-a="${k}">${fileIco('.' + CINFO[S.course].ext)}<span class="tnm" title="${esc(fname(ci, li, L))}">${esc(fname(ci, li, L))}</span><span class="x" data-act="closetab" data-a="${k}">✕</span></button>`); });
   if (V.view === 'sandbox') t.push(`<button class="tab on">🏖️ ${tr('sandbox')}</button>`);
   if (V.view === 'profile') t.push(`<button class="tab on">🏅 BADGES.md</button>`);
   if (V.view === 'teacher') t.push(`<button class="tab on">🧑‍🏫 ${S.lang === 'pl' ? 'nauczyciel' : 'teacher'}</button>`);
@@ -545,11 +541,11 @@ function treeHtml() {
   if (!C.length) return h + `<li><div class="muted">${tr('soonShort')}</div></li></ul></li></ul>`;
   C.forEach((ch, ci) => {
     const p = chapProg(ch), ul = unlocked(ci), open = V.open[ch.id];
-    h += `<li class="${open ? 'open' : ''} ${ul ? '' : 'lock'}"><div data-act="${ul ? 'fold' : 'locked'}" data-a="${ch.id}"><span class="tw">▶</span>${ul ? chIcon(ch) : '🔒'} <span class="nm">${String(ci + 1).padStart(2, '0')}_${esc(chName(ch))}</span>${chapStars(ch) ? chapGradeHtml(ch) : `<span class="pct">${Math.round(p.p * 100)}%</span>`}</div>`;
+    h += `<li class="${open ? 'open' : ''} ${ul ? '' : 'lock'}"><div data-act="${ul ? 'fold' : 'locked'}" data-a="${ch.id}"><span class="tw">▶</span>${ul ? chIcon(ch) : '🔒'} <span class="nm" title="${ci + 1}. ${esc(chName(ch))}">${ci + 1}. ${esc(chName(ch))}</span>${chapStars(ch) ? chapGradeHtml(ch) : `<span class="pct">${Math.round(p.p * 100)}%</span>`}</div>`;
     if (open && ul) {
       h += '<ul>';
       ch.lessons.forEach((L, li) => { const lp = lessonProg(L); const st = lessonStars(L); const sel = V.view === 'lesson' && V.ci === ci && V.li === li;
-        h += `<li><div class="${sel ? 'sel' : ''}" data-act="lesson" data-a="${ci}:${li}">${fileIco('.' + CINFO[S.course].ext)}<span class="nm">${fname(ci, li, L)}</span>${st ? starsHtml(st) : `<span class="pct">${lp.d}/${lp.n}</span>`}</div></li>`; });
+        h += `<li><div class="${sel ? 'sel' : ''}" data-act="lesson" data-a="${ci}:${li}">${fileIco('.' + CINFO[S.course].ext)}<span class="nm" title="${esc(fname(ci, li, L))}">${esc(fname(ci, li, L))}</span>${st ? starsHtml(st) : `<span class="pct">${lp.d}/${lp.n}</span>`}</div></li>`; });
       h += '</ul>';
     }
     h += '</li>';
@@ -610,7 +606,7 @@ ${C.length ? `<div class="statgrid">
 function lessonView() {
   const C = course(), ch = C[V.ci], L = ch && ch.lessons[V.li]; if (!L) { V.view = 'welcome'; return welcomeView(); }
   const ts = stageTasks(L), lp = lessonProg(L);
-  const head = `<div class="crumb">// ${esc(chName(ch))} › ${fname(V.ci, V.li, L)}</div><h1>${chIcon(ch)} ${W().les} ${V.ci + 1}.${V.li + 1}: ${esc(L.title)}</h1>
+  const head = `<div class="crumb">// ${esc(chName(ch))} › ${esc(fname(V.ci, V.li, L))}</div><h1>${chIcon(ch)} ${W().les} ${V.ci + 1}.${V.li + 1}: ${esc(L.title)}</h1>
 <div class="lesson-nav"><button class="${V.phase === 'theory' ? 'on' : ''}" data-act="phase" data-a="theory">📖 ${tr('theory')}</button><button class="${V.phase !== 'theory' ? 'on' : ''}" data-act="phase" data-a="tasks">🧩 ${tr('tasks')} (${lp.d}/${lp.n})</button></div>`;
   if (V.phase === 'theory') {
     const exs = L.ex.filter(e => !e.lvl || e.lvl <= S.stage);
@@ -1008,7 +1004,7 @@ async function importStudentText(text) {
 }
 function logoSvg() {
   const fg = { cpp: '#9cc3ff', cs: '#c9a6ff', py: '#ffd43b', java: '#ffb070' }[S.course];
-  return `<svg viewBox="0 0 100 100" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="92" height="92" rx="20" fill="#1f2937"/><path d="M22 34 l10 10 l18 -20" stroke="#3fa45b" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="72" y="44" font-size="26" font-family="Arial" font-weight="800" fill="${fg}" text-anchor="middle">${esc(CINFO[S.course].logo)}</text><g transform="translate(28 50)"><ellipse cx="18" cy="19" rx="16" ry="10" fill="#b98258"/><ellipse cx="26" cy="13" rx="9" ry="8" fill="#b98258"/><rect x="27" y="8" width="14" height="13" rx="6" fill="#a3714b"/><ellipse cx="22" cy="6" rx="3" ry="2.6" fill="#7a4f31"/><circle cx="28" cy="11.5" r="1.7" fill="#2b1a10"/></g></svg>`;
+  return `<svg viewBox="0 0 100 100" width="22" height="22" aria-hidden="true"><rect x="4" y="4" width="92" height="92" rx="20" fill="#1f2937"/><g stroke="#cbd5e1" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M31 25 V31"/><path d="M27 28 l4 4 l4 -4"/><path d="M47 45 H66 V35"/><path d="M62 38 l4 -4 l4 4"/><path d="M31 59 V70"/></g><rect x="13" y="11" width="36" height="14" rx="7" fill="#3fa45b"/><path d="M31 31 L47 45 L31 59 L15 45 Z" fill="#f2b134"/><rect x="52" y="13" width="30" height="20" rx="3" fill="#4a90d9"/><text x="67" y="28.5" font-size="13" font-family="Arial" font-weight="800" fill="#fff" text-anchor="middle">${esc(CINFO[S.course].logo)}</text><g transform="translate(42 58)"><ellipse cx="18" cy="19" rx="16" ry="10" fill="#b98258"/><ellipse cx="26" cy="13" rx="9" ry="8" fill="#b98258"/><rect x="27" y="8" width="14" height="13" rx="6" fill="#a3714b"/><ellipse cx="22" cy="6" rx="3" ry="2.6" fill="#7a4f31"/><circle cx="28" cy="11.5" r="1.7" fill="#2b1a10"/></g></svg>`;
 }
 
 // link from the teacher: …#unlock-kapi-XXX[-gYYYYYYYYYY]-ZZ

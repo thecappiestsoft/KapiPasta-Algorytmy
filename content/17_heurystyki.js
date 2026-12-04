@@ -75,7 +75,7 @@ CH({
   name: { neutral: T('Heurystyki i problem komiwojażera', 'Heuristics and the travelling salesman'), bilety: T('Trasa konduktora: heurystyki', 'The conductor’s route: heuristics'), odkrywca: T('Wyprawa przez wszystkie oazy: heurystyki', 'An expedition through every oasis: heuristics'), plywak: T('Trasa obozu treningowego: heurystyki', 'The training camp route: heuristics') },
   topic: T('algorytmy zachłanne, heurystyki, problem komiwojażera (najbliższy sąsiad, przegląd zupełny), przeszukiwanie z nawrotami (hetmany), programowanie dynamiczne (plecak, NWP, monety), klasy złożoności', 'greedy algorithms, heuristics, the travelling salesman (nearest neighbour, brute force), backtracking (queens), dynamic programming (knapsack, LCS, coins), complexity classes'),
   lessons: [
-    LES('he-zachlanne', T('Algorytmy zachłanne i heurystyki', 'Greedy algorithms and heuristics'), {
+    LES('he-zachlanne', T('Algorytmy zachłanne: monety, zajęcia, tankowanie', 'Greedy algorithms: coins, activities, refuelling'), {
       theory: T(`<p><b>Algorytm zachłanny</b> w każdym kroku wybiera to, co <b>teraz</b> wygląda najlepiej, i nigdy nie zmienia decyzji. Jest szybki, ale nie zawsze daje najlepszy wynik.</p>
 ${REPR(ZACHLANNY, { fn: 'monety' })}
 <p>Dla nominałów 1, 2, 5 zachłanne wydawanie reszty jest optymalne. Ale dla nominałów 1, 3, 4 i kwoty 6 da 4 + 1 + 1 (3 monety), choć wystarczą 3 + 3 (2 monety)!</p>
@@ -150,7 +150,7 @@ main
     print(monety(nom, 13))`, '        while kwota >= nom[i]', '        if kwota >= nom[i]', T('„if” wyda każdą monetę najwyżej raz – potrzebna pętla.', '“if” gives each coin at most once – a loop is needed.')),
       ],
     }),
-    LES('he-tsp', T('Problem komiwojażera', 'The travelling salesman problem'), {
+    LES('he-tsp', T('Komiwojażer: najbliższy sąsiad i przegląd zupełny', 'Travelling salesman: nearest neighbour and brute force'), {
       theory: T(`<p><b>Problem komiwojażera</b> (TSP): odwiedź każde z n miast dokładnie raz i wróć do startu, pokonując jak najkrótszą trasę. Odległości są w macierzy d[i][j].</p>
 <p><b>Przegląd zupełny</b> (<i>brute force</i>) sprawdza wszystkie trasy – jest ich (n − 1)! Dla 10 miast to 362 880, dla 20 miast ponad 10¹⁷ – nierealne.</p>
 ${REPR(TSP, { fn: 'tsp', only: ['code', 'pseudo'] })}
@@ -230,7 +230,7 @@ main
     print(najblizszy(d))`, '    return trasa + d[v][0]', '    return trasa', T('Komiwojażer musi wrócić do miasta startowego.', 'The salesman must return to the start city.')),
       ],
     }),
-    LES('he-nawroty', T('Nawroty i programowanie dynamiczne', 'Backtracking and dynamic programming'), {
+    LES('he-nawroty', T('Nawroty i programowanie dynamiczne: hetmany, plecak, NWP', 'Backtracking and DP: queens, knapsack, LCS'), {
       theory: T(`<p><b>Przeszukiwanie z nawrotami</b> (<i>backtracking</i>) buduje rozwiązanie krok po kroku, a gdy dalej się nie da – cofa ostatnią decyzję. Przykład: ustaw n <b>hetmanów</b> na szachownicy n × n tak, by się nie atakowały. w[r] to kolumna hetmana w wierszu r.</p>
 ${REPR(HETMANY, { fn: 'hetmany', only: ['code', 'pseudo'] })}
 <p><b>Programowanie dynamiczne</b> rozwiązuje problem, zapisując w tablicy wyniki mniejszych podproblemów (jak spamiętywanie, ale od dołu). <b>Problem plecakowy</b>: przedmioty mają wagi i ceny, plecak ma pojemność – jaka największa wartość się zmieści? dp[c] = najlepsza wartość dla pojemności c.</p>

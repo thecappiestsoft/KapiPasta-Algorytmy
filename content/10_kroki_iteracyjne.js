@@ -39,7 +39,7 @@ CH({
   name: { neutral: T('Lista kroków: algorytmy iteracyjne', 'List of steps: iterative algorithms'), bilety: T('Dzienny utarg kasy: lista kroków z pętlą', 'The daily till: steps with a loop'), odkrywca: T('Etapy wędrówki: lista kroków z pętlą', 'Hike stages: steps with a loop'), plywak: T('Seria długości: lista kroków z pętlą', 'A series of lengths: steps with a loop') },
   topic: T('pętla w liście kroków (skok wstecz), sumowanie i zliczanie ciągu, minimum i maksimum, średnia do wartownika, palindromy liczbowe, liczby Armstronga', 'a loop in a list of steps (a jump back), summing and counting a sequence, minimum and maximum, the average until a sentinel, numeric palindromes, Armstrong numbers'),
   lessons: [
-    LES('ki-petla', T('Skok wstecz – pętla', 'A jump back – a loop'), {
+    LES('ki-petla', T('Skok wstecz: sumy i iloczyn cyfr', 'Jumping back: sums and the digit product'), {
       theory: T(`<p>Pętla w liście kroków to <b>skok wstecz</b>: „Przejdź do K2” na końcu ciała. Krok warunkowy na początku pętli decyduje, czy wejść do ciała, czy przeskoczyć za pętlę.</p>
 ${REPR(`main
     n: int = read_int()
@@ -222,7 +222,7 @@ main
         FILL(3, T('Uzupełnij aktualizację maksimum.', 'Fill in the maximum update.'), MINMAX.replace('        if x > mx\n            mx = x', '        if __{x > mx}__\n            mx = __{x}__'), T('Nowe maksimum, gdy x jest większe.', 'A new maximum when x is larger.'), { show: 'pseudo', stdin: '5\n7\n3\n9\n1\n6\n', stdins: ['5\n7\n3\n9\n1\n6\n', '3\n-1\n-5\n-2\n'], alt: [['mx < x'], []] }),
       ],
     }),
-    LES('ki-cyfry', T('Liczby specjalne: palindromy i Armstrong', 'Special numbers: palindromes and Armstrong'), {
+    LES('ki-cyfry', T('Palindromy liczbowe, Armstrong, Collatz', 'Numeric palindromes, Armstrong, Collatz'), {
       theory: T(`<p><b>Palindrom liczbowy</b> czyta się tak samo od przodu i od tyłu (121, 4004). Sprawdzamy go, odwracając liczbę w pętli i porównując z oryginałem.</p>
 ${REPR(PALIN_L, { fn: 'palindrom_liczba' })}
 <p><b>Liczba Armstronga</b> (narcystyczna) to liczba równa sumie swoich cyfr podniesionych do potęgi równej liczbie cyfr: 153 = 1³ + 5³ + 3³. Algorytm ma dwie pętle: najpierw liczy cyfry, potem sumuje potęgi.</p>

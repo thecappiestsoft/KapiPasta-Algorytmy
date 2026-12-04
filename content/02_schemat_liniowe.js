@@ -4,7 +4,7 @@ CH({
   name: { neutral: T('Schematy blokowe: algorytmy liniowe', 'Flowcharts: linear algorithms'), bilety: T('Rachunki w kasie: schematy liniowe', 'Ticket-office sums: linear flowcharts'), odkrywca: T('Pomiary terenu: schematy liniowe', 'Field measurements: linear flowcharts'), plywak: T('Czasy na torze: schematy liniowe', 'Lane times: linear flowcharts') },
   topic: T('bloki START/STOP, wejście/wyjście, operacje; przypisanie; div i mod; wzory', 'START/STOP, input/output and operation blocks; assignment; div and mod; formulas'),
   lessons: [
-    LES('sl-bloki', T('Bloki i strzałki', 'Blocks and arrows'), {
+    LES('sl-bloki', T('Bloki i strzałki: pola figur', 'Blocks and arrows: areas of shapes'), {
       theory: T(`<p><b>Algorytm liniowy</b> (sekwencyjny) wykonuje wszystkie kroki po kolei, zawsze w tej samej kolejności – bez warunków i pętli. W schemacie blokowym to jedna prosta ścieżka od <b>START</b> do <b>STOP</b>.</p>
 ${TABLE(['Blok', 'Kształt', 'Przykład'], [['początek / koniec', 'owal (zaokrąglony prostokąt)', 'START, STOP'], ['wejście / wyjście', 'równoległobok', 'wczytaj a, wypisz s'], ['operacja (obliczenie)', 'prostokąt', 's ← a + b'], ['warunek', 'romb (TAK / NIE)', 'a > b – poznasz w następnym dziale']])}
 <p>Strzałka <b>←</b> to <b>przypisanie</b>: najpierw liczymy prawą stronę, potem wynik wpisujemy do zmiennej po lewej. Zapis <code>x ← x + 1</code> zwiększa x o 1.</p>
@@ -108,7 +108,7 @@ ${EXAM('in the practical part a flowchart often has to be “translated” into 
     ~print(4 * a)`, ['3\n', '10\n', '0\n']),
       ],
     }),
-    LES('sl-divmod', T('Dzielenie całkowite i reszta', 'Integer division and remainder'), {
+    LES('sl-divmod', T('Dzielenie całkowite i reszta: cyfry, minuty', 'Integer division and remainder: digits, minutes'), {
       theory: T(`<p>W algorytmach często potrzebujemy <b>dzielenia całkowitego</b> (<b>div</b>) i <b>reszty z dzielenia</b> (<b>mod</b>):</p>
 ${TABLE(['Działanie', 'Pseudokod', 'C++ / C# / Java', 'Python', 'Przykład'], [['dzielenie całkowite', 'a div b', 'a / b (dla int)', 'a // b', '17 div 5 = 3'], ['reszta', 'a mod b', 'a % b', 'a % b', '17 mod 5 = 2']])}
 <p>Dzięki nim rozbijamy liczby na cyfry: <code>n mod 10</code> to ostatnia cyfra, <code>n div 10</code> – liczba bez ostatniej cyfry. Tak samo zamieniamy sekundy na minuty i godziny.</p>
@@ -197,7 +197,7 @@ ${TIP('In C++, C# and Java dividing two integers always drops the fractional par
     print(g, m, s)`, 'm: int = ', 'm: int = t / 60', T('Minuty liczymy z reszty po pełnych godzinach: (t mod 3600) div 60.', 'Minutes come from what is left after whole hours: (t mod 3600) div 60.'), { stdin: '3725\n' }),
       ],
     }),
-    LES('sl-wzory', T('Wzory i liczby rzeczywiste', 'Formulas and real numbers'), {
+    LES('sl-wzory', T('Wzory: średnia, °F, odległość, pole koła', 'Formulas: average, °F, distance, circle area'), {
       theory: T(`<p>Wiele algorytmów liniowych to po prostu <b>wzory</b>: średnia, przeliczanie jednostek, procenty, odległość punktów. Wynik bywa liczbą <b>rzeczywistą</b> (double) – wypisujemy go z ustaloną liczbą miejsc po przecinku.</p>
 ${REPR(`main
     c: double = read_double()

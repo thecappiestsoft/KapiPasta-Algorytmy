@@ -21,7 +21,7 @@ To statyczna strona: bez serwera, bez bazy i bez kroku budowania w przeglądarce
 
 ## Co jest w środku
 
-- **Animacje algorytmów:** każdy przykład to odtwarzacz krok po kroku (⏮ ◀ ▶ ▶| ⏭, suwak szybkości 0,25–4×). Podświetla bieżącą linię jednocześnie w **kodzie**, **pseudokodzie**, **schemacie blokowym** i **liście kroków**, pokazuje zmienne (zmienione na żółto), **stos wywołań**, konsolę i dane: słupki tablic ze wskaźnikami, napisy jako komórki, macierze, **grafy** (odległości, odwiedzone wierzchołki), **drzewa**, **stos** i **kolejkę**. Dane wejściowe można zmienić i uruchomić ponownie.
+- **Animacje algorytmów:** każdy przykład to odtwarzacz krok po kroku (⏮ ◀ ▶ ▶| ⏭, suwak szybkości 0,25–4×). Podświetla bieżącą linię jednocześnie w **kodzie**, **pseudokodzie**, **schemacie blokowym** i **liście kroków**, pokazuje zmienne (zmienione na żółto), **stos wywołań**, konsolę i dane: słupki tablic ze wskaźnikami, napisy jako komórki, macierze, **grafy** (odległości, odwiedzone wierzchołki), **drzewa**, **stos** i **kolejkę**. Dane przykładu (tablice, liczby, napisy, argumenty wywołań) i dane wejściowe można zmienić i uruchomić animację ponownie.
 - **Cztery reprezentacje algorytmu:** kod, pseudokod, schemat blokowy i lista kroków powstają z jednego źródła, więc zawsze są zgodne ze sobą i z kodem w wybranym języku.
 - **Typy zadań:**
   - **napisz kod** – funkcję (sprawdzaną na tabeli przypadków testowych) albo cały program (porównanie wyjścia dla kilku zestawów danych); to najliczniejszy typ (295 zadań w każdym kursie),
@@ -35,7 +35,7 @@ To statyczna strona: bez serwera, bez bazy i bez kroku budowania w przeglądarce
 - **Etapy nauki:** Odkrywca, Praktyk, Mistrz – uczeń widzi zadania do wybranego poziomu. Z odsetka zrobionych zadań wychodzi **ocena działu 1–6**.
 - **Klimaty grywalizacji:** 🎫 Sprzedawca biletów, 🧭 Odkrywca, 🏊 Pływak – nazwy działów, poziomów, strój Kapi, dekoracje.
 - **Wygląd IDE zależny od języka**, jasny/ciemny motyw, PL | EN.
-- **Plac zabaw:** własny kod w wybranym języku z danymi wejściowymi.
+- **Plac zabaw:** własny kod w wybranym języku z danymi wejściowymi oraz **animacja dowolnego algorytmu z kursu na własnych danych**.
 - **Postęp i nauczyciel:** zakodowany plik postępu (osobny dla każdego kursu), panel nauczyciela z PIN-em, tabelą klasy, oceną działów, eksportem CSV i weryfikacją rozwiązań. Statystyki uczciwości: czas poza aplikacją, kopiowanie i wklejanie tekstu spoza aplikacji, użycia prawego przycisku myszy.
 
 ### Działy

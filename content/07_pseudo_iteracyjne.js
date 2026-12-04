@@ -231,7 +231,7 @@ main
     print(na_dziesietny("1101"))`, 'w = w * 2 + ', 'w = w + 2 * (ord(s[i]) - ord(\'0\'))', T('Horner: najpierw mnożymy dotychczasowy wynik przez podstawę, potem dodajemy cyfrę.', 'Horner: first multiply the result so far by the base, then add the digit.')),
       ],
     }),
-    LES('pi-potegi', T('Szybkie potęgowanie i metody przybliżone', 'Fast exponentiation and approximation methods'), {
+    LES('pi-potegi', T('Szybkie potęgowanie, bisekcja, całkowanie', 'Fast power, bisection, integration'), {
       theory: T(`<p><b>Szybkie potęgowanie</b> (binarne): zamiast n mnożeń wykonujemy około log₂n. Gdy wykładnik jest nieparzysty, mnożymy wynik przez a; potem a ← a², n ← n div 2.</p>
 ${REPR(POT, { fn: 'potega' })}
 <p><b>Metoda Newtona (babilońska)</b> przybliża √a: zaczynamy od x = a i powtarzamy x ← (x + a / x) / 2 – każdy krok mniej więcej podwaja liczbę poprawnych cyfr.</p>
@@ -305,7 +305,7 @@ main
     print(potega(3, 5))`, '            w *= a', '            w *= 2', T('Przy nieparzystym wykładniku mnożymy wynik przez aktualne a.', 'For an odd exponent the result is multiplied by the current a.')),
       ],
     }),
-    LES('pi-zachlanne', T('Reszta, generator losowy, liczby zaprzyjaźnione', 'Change, a random generator, amicable numbers'), {
+    LES('pi-zachlanne', T('Wydawanie reszty, generator LCG, liczby zaprzyjaźnione', 'Change-making, the LCG generator, amicable numbers'), {
       theory: T(`<p><b>Wydawanie reszty (algorytm zachłanny)</b>: zawsze bierzemy największy nominał, który się mieści. Dla polskich nominałów daje to najmniejszą liczbę monet i banknotów.</p>
 ${REPR(RESZTA, { fn: 'ile_monet' })}
 <p><b>Liniowy generator kongruencyjny (LCG)</b> tworzy ciąg liczb pseudolosowych: x ← (a · x + c) mod m. Ten sam „zasiew” (x₀) daje zawsze ten sam ciąg – komputer nie losuje naprawdę.</p>

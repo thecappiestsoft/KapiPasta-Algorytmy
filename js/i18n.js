@@ -143,6 +143,7 @@ const BADGES = [
 
 /* ===== KapiPasta - Algorytmy: teksty nadpisujące wspólny zestaw ===== */
 Object.assign(UI.pl, {
+  sbAnim: 'Animacja algorytmu na własnych danych', sbAnimD: 'Wybierz algorytm z kursu, zmień jego dane (tablice, liczby, napisy) i obejrzyj krok po kroku, jak działa – w kodzie, pseudokodzie, schemacie blokowym i liście kroków.', sbAnimPick: 'wybierz algorytm',
   appShort: 'Algorytmy', tagline: 'Algorytmy z kapibarą Kapi – egzamin INF.04',
   intro: 'Jestem Kapi <i class=cpy></i> i nauczę Cię <b>algorytmów</b> do egzaminu <b>INF.04</b>: schematy blokowe, pseudokod i lista kroków, rekurencja, algorytmy tekstowe, sortowanie, szyfrowanie, heurystyki i wyszukiwanie. Każdy algorytm zobaczysz w <b>animacji krok po kroku</b> (z regulacją szybkości), a potem napiszesz go sam – w C++, C#, Javie albo Pythonie. Programy uruchamiają się naprawdę, w przeglądarce.',
   chooseCourse: 'Wybierz język programowania', st1: 'Początkujący', st1d: 'Pierwsze algorytmy, schematy i pętle',
@@ -171,6 +172,7 @@ Object.assign(UI.pl, {
   tips: ['Algorytm to skończony ciąg jednoznacznych kroków – od danych do wyniku.', 'Romb w schemacie blokowym ma zawsze dwa wyjścia: TAK i NIE.', 'Przed pisaniem kodu ustal dane wejściowe i wynik – to specyfikacja.', 'Pętla „dla” liczy obroty, „dopóki” sprawdza warunek przed obrotem, „powtarzaj…dopóki” – po obrocie.', 'Rekurencja potrzebuje warunku zakończenia, inaczej stos się przepełni.', 'Sortowanie bąbelkowe: O(n²). Szybkie i przez scalanie: średnio O(n log n).', 'Wyszukiwanie binarne działa tylko w posortowanej tablicy – za to w O(log n).', 'Sprawdź algorytm na danych brzegowych: 0, 1, pusta tablica, liczby ujemne.', 'Animację w teorii możesz zwolnić 🐢 albo przyspieszyć 🐇 suwakiem.', 'Algorytm zachłanny wybiera to, co w danej chwili najlepsze – nie zawsze daje optimum.'],
 });
 Object.assign(UI.en, {
+  sbAnim: 'Animate an algorithm on your own data', sbAnimD: 'Pick an algorithm from the course, change its data (arrays, numbers, strings) and watch step by step how it works – in code, pseudocode, the flowchart and the list of steps.', sbAnimPick: 'pick an algorithm',
   appShort: 'Algorithms', tagline: 'Algorithms with Kapi the capybara – the INF.04 exam',
   intro: 'I am Kapi <i class=cpy></i> and I will teach you <b>algorithms</b> for the <b>INF.04</b> exam: flowcharts, pseudocode and lists of steps, recursion, text algorithms, sorting, ciphers, heuristics and searching. You will see every algorithm in a <b>step-by-step animation</b> (with adjustable speed) and then write it yourself – in C++, C#, Java or Python. The programs really run, in your browser.',
   chooseCourse: 'Choose a programming language', st1: 'Beginner', st1d: 'First algorithms, flowcharts and loops',

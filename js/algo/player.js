@@ -10,8 +10,8 @@
   const KA = G.KA;
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const PL = {
-    pl: { code: 'Kod', pseudo: 'Pseudokod', flow: 'Schemat blokowy', steps: 'Lista kroków', vars: 'Zmienne', stack: 'Stos wywołań', out: 'Wyjście (konsola)', input: 'Dane wejściowe', rerun: 'Uruchom z tymi danymi', speed: 'Szybkość', step: 'krok', of: 'z', play: 'Odtwórz', pause: 'Pauza', next: 'Następny krok', prev: 'Poprzedni krok', start: 'Od początku', end: 'Na koniec', done: 'Koniec algorytmu', err: 'Błąd', data: 'Dane algorytmu', none: '—', cut: 'Animacja pokazuje tylko początek – algorytm wykonał bardzo dużo kroków.', ret: 'zwraca', calls: 'wywołuje' },
-    en: { code: 'Code', pseudo: 'Pseudocode', flow: 'Flowchart', steps: 'List of steps', vars: 'Variables', stack: 'Call stack', out: 'Output (console)', input: 'Input data', rerun: 'Run with this input', speed: 'Speed', step: 'step', of: 'of', play: 'Play', pause: 'Pause', next: 'Next step', prev: 'Previous step', start: 'From the start', end: 'To the end', done: 'End of the algorithm', err: 'Error', data: 'Algorithm data', none: '—', cut: 'The animation shows only the beginning – the algorithm made very many steps.', ret: 'returns', calls: 'calls' },
+    pl: { code: 'Kod', pseudo: 'Pseudokod', flow: 'Schemat blokowy', steps: 'Lista kroków', vars: 'Zmienne', stack: 'Stos wywołań', out: 'Wyjście (konsola)', input: 'Dane wejściowe', rerun: 'Uruchom z tymi danymi', speed: 'Szybkość', step: 'krok', of: 'z', play: 'Odtwórz', pause: 'Pauza', next: 'Następny krok', prev: 'Poprzedni krok', start: 'Od początku', end: 'Na koniec', done: 'Koniec algorytmu', err: 'Błąd', data: 'Dane algorytmu', none: '—', cut: 'Animacja pokazuje tylko początek – algorytm wykonał bardzo dużo kroków.', ret: 'zwraca', calls: 'wywołuje', dedit: 'Dane przykładu – zmień je i uruchom algorytm ponownie', apply: 'Uruchom z nowymi danymi', restore: 'Przywróć dane z przykładu', badData: 'Tych danych nie da się użyć', dHint: 'Tablice zapisuj w nawiasach [ ], napisy w cudzysłowie " ".' },
+    en: { code: 'Code', pseudo: 'Pseudocode', flow: 'Flowchart', steps: 'List of steps', vars: 'Variables', stack: 'Call stack', out: 'Output (console)', input: 'Input data', rerun: 'Run with this input', speed: 'Speed', step: 'step', of: 'of', play: 'Play', pause: 'Pause', next: 'Next step', prev: 'Previous step', start: 'From the start', end: 'To the end', done: 'End of the algorithm', err: 'Error', data: 'Algorithm data', none: '—', cut: 'The animation shows only the beginning – the algorithm made very many steps.', ret: 'returns', calls: 'calls', dedit: 'Example data – change it and run the algorithm again', apply: 'Run with the new data', restore: 'Restore the example data', badData: 'This data cannot be used', dHint: 'Write arrays in brackets [ ], strings in quotes " ".' },
   };
   const SPEEDS = [0.25, 0.5, 1, 1.5, 2, 3, 4];
   const players = {}; let pid = 0;
@@ -24,6 +24,52 @@
     if (typeof v === 'number') return Number.isInteger(v) && t !== 'double' ? String(v) : String(+v.toFixed(4));
     return v === undefined ? '?' : String(v);
   }
+
+  /* ---------- dane przykładu do edycji: literały w main (deklaracje i argumenty wywołań funkcji) ---------- */
+  function isLit(x) {
+    x = x.trim(); if (!x) return false;
+    if (/^-?\d+(\.\d+)?$/.test(x) || /^(true|false)$/.test(x) || /^'(\\.|[^'\\])'$/.test(x) || /^"(\\.|[^"\\])*"$/.test(x)) return true;
+    if (x[0] !== '[' || x[x.length - 1] !== ']') return false;
+    const rest = x.replace(/"(\\.|[^"\\])*"/g, '0').replace(/'(\\.|[^'\\])'/g, '0').replace(/\b(true|false)\b/g, '0');
+    return /^[\[\]\s,\-\d.]*$/.test(rest);
+  }
+  function splitArgs(str) { // podział po przecinkach najwyższego poziomu, z pozycjami
+    const out = []; let d = 0, q = null, st = 0;
+    for (let i = 0; i <= str.length; i++) {
+      const c = str[i];
+      if (q) { if (c === '\\') i++; else if (c === q) q = null; continue; }
+      if (c === '"' || c === "'") { q = c; continue; }
+      if (c === '(' || c === '[') d++; else if (c === ')' || c === ']') d--;
+      else if ((c === ',' && d === 0) || i === str.length) { out.push([st, i]); st = i + 1; }
+    }
+    return out;
+  }
+  KA.dataFields = function (src) {
+    const lines = src.split('\n'); const fns = {};
+    lines.forEach(l => { const m = /^func (\w+)\(([^)]*)\)/.exec(l); if (m) fns[m[1]] = m[2].split(',').map(p => p.split(':')[0].trim()).filter(Boolean); });
+    const mi = lines.findIndex(l => /^main\s*$/.test(l)); if (mi < 0) return [];
+    const F = [];
+    for (let i = mi + 1; i < lines.length; i++) {
+      const l = lines[i]; if (/^\S/.test(l)) break;
+      if (!/^    \S/.test(l)) continue;
+      const dm = /^    (\w+): ([^=]+?) = (.+)$/.exec(l);
+      if (dm && isLit(dm[3])) { const st = l.length - dm[3].length; F.push({ line: i, s: st, e: l.length, label: dm[1], v: dm[3].trim() }); continue; }
+      const re = /\b(\w+)\(/g; let m;
+      while ((m = re.exec(l))) {
+        if (!fns[m[1]]) continue;
+        let d = 1, j = m.index + m[0].length, q = null;
+        for (; j < l.length && d; j++) { const c = l[j]; if (q) { if (c === '\\') j++; else if (c === q) q = null; continue; } if (c === '"' || c === "'") q = c; else if (c === '(') d++; else if (c === ')') d--; }
+        const a0 = m.index + m[0].length, inner = l.slice(a0, j - 1);
+        splitArgs(inner).forEach(([x, y], k) => { const raw = inner.slice(x, y); if (isLit(raw)) { const lead = raw.length - raw.trimStart().length; F.push({ line: i, s: a0 + x + lead, e: a0 + x + lead + raw.trim().length, label: m[1] + ': ' + (fns[m[1]][k] || '#' + (k + 1)), v: raw.trim() }); } });
+      }
+    }
+    return F;
+  };
+  KA.withData = function (src, F, vals) {
+    const lines = src.split('\n');
+    F.map((f, i) => [f, vals[i]]).sort((a, b) => a[0].line - b[0].line || b[0].s - a[0].s).forEach(([f, v]) => { const l = lines[f.line]; lines[f.line] = l.slice(0, f.s) + String(v).trim() + l.slice(f.e); });
+    return lines.join('\n');
+  };
   KA.mountPlayer = function (el, o) {
     const id = 'kp' + (++pid); const W = PL[o.lg] || PL.pl;
     const P = { id, o, W, el, k: 0, timer: null, speed: o.speed || 1, tab: o.tab || 'code', stdin: o.stdin || '' };
@@ -39,6 +85,7 @@
     P.code = KA.emit(P.prog, o.L); P.pseudo = KA.pseudo(P.prog, o.lg);
     P.flows = {}; P.stepsL = {};
     const reads = /read_/.test(o.src);
+    P.fields = KA.dataFields(o.src);
     const tabs = [['code', W.code + ' · ' + (o.Lname || o.L)], ['pseudo', W.pseudo], ['flow', W.flow], ['steps', W.steps]];
     P.el.innerHTML = `<div class="ap">
 <div class="ap-bar">
@@ -47,6 +94,7 @@
  <span class="ap-st" data-pr="st"></span>
  <label class="ap-speed">🐢 <input type="range" min="0" max="${SPEEDS.length - 1}" step="1" value="${SPEEDS.indexOf(P.speed) < 0 ? 2 : SPEEDS.indexOf(P.speed)}" data-pr="speed" aria-label="${W.speed}"> 🐇 <b data-pr="spv">${P.speed}×</b></label>
 </div>
+${P.fields.length ? `<details class="ap-in ap-dedit" ${o.openData ? 'open' : ''}><summary>✏️ ${W.dedit}</summary><div class="ap-fields">${P.fields.map((f, i) => (f.v.length > 28 ? `<label class="wide"><span>${esc(f.label)}</span><textarea class="inp sm" data-pf="${i}" rows="${Math.min(6, 1 + Math.floor(f.v.length / 90))}" spellcheck="false">${esc(f.v)}</textarea></label>` : `<label><span>${esc(f.label)}</span><input class="inp sm" data-pf="${i}" value="${esc(f.v)}" spellcheck="false"></label>`)).join('')}</div><div class="muted" style="font-size:12px">${W.dHint}</div><div class="row-btns"><button class="btn sm pri" data-pa="apply">↻ ${W.apply}</button>${o.origSrc && o.origSrc !== o.src ? `<button class="btn sm ghost" data-pa="restore">↺ ${W.restore}</button>` : ''}<span class="bad" data-pr="derr"></span></div></details>` : ''}
 ${reads ? `<div class="ap-in"><label>⌨ ${W.input}</label><textarea rows="2" data-pr="stdin" spellcheck="false">${esc(P.stdin)}</textarea><button class="btn sm" data-pa="rerun">↻ ${W.rerun}</button></div>` : ''}
 <div class="ap-tabs">${tabs.map(([k, n]) => `<button class="${P.tab === k ? 'on' : ''}" data-pt="${k}">${n}</button>`).join('')}</div>
 <div class="ap-grid"><div class="ap-view" data-pr="view"></div><div class="ap-side"><div class="ap-box"><div class="ap-h">🧮 ${W.vars}</div><div data-pr="vars"></div></div><div class="ap-box"><div class="ap-h">📚 ${W.stack}</div><div data-pr="stack"></div></div></div></div>
@@ -55,12 +103,13 @@ ${reads ? `<div class="ap-in"><label>⌨ ${W.input}</label><textarea rows="2" da
 ${P.trace && P.trace.cut ? `<div class="muted" style="font-size:12px">${W.cut}</div>` : ''}
 </div>`;
     P.$ = k => P.el.querySelector(`[data-pr="${k}"]`);
-    P.el.addEventListener('click', e => {
-      const b = e.target.closest('[data-pa],[data-pt]'); if (!b || !P.el.contains(b)) return;
+    const root = P.el.firstElementChild;
+    root.addEventListener('click', e => {
+      const b = e.target.closest('[data-pa],[data-pt]'); if (!b || !root.contains(b)) return;
       if (b.dataset.pt) { P.tab = b.dataset.pt; P.el.querySelectorAll('[data-pt]').forEach(x => x.classList.toggle('on', x === b)); renderView(P); update(P); return; }
       act(P, b.dataset.pa);
     });
-    P.el.addEventListener('input', e => {
+    root.addEventListener('input', e => {
       if (e.target.dataset.pr === 'speed') { P.speed = SPEEDS[+e.target.value]; P.$('spv').textContent = P.speed + '×'; if (P.timer) { pause(P); play(P); } }
       if (e.target.dataset.pr === 'stdin') P.stdin = e.target.value;
     });
@@ -79,7 +128,22 @@ ${P.trace && P.trace.cut ? `<div class="muted" style="font-size:12px">${W.cut}</
     if (a === 'start') P.k = 0;
     if (a === 'end') P.k = n - 1;
     if (a === 'rerun') { run(P); renderView(P); }
+    if (a === 'apply' || a === 'restore') { setData(P, a); return; }
     update(P);
+  }
+  function setData(P, a) {
+    const o = P.o; const orig = o.origSrc || o.src;
+    let src = orig;
+    if (a === 'apply') {
+      const vals = P.fields.map((f, i) => { const inp = P.el.querySelector(`[data-pf="${i}"]`); return inp ? inp.value : f.v; });
+      src = KA.withData(o.src, P.fields, vals);
+      let err = null;
+      try { const pr = KA.compile(src); const r = KA.traceRun(pr, P.stdin, { maxTrace: 10 }); if (r.err && r.trace.length <= 1) err = r.err; } catch (e) { err = e.message; }
+      if (err) { const d = P.$('derr'); if (d) d.textContent = '⚠ ' + P.W.badData + ': ' + String(err).replace(/\s*\(KA line \d+\)/g, ''); return; }
+    }
+    P.o = Object.assign({}, o, { src, origSrc: orig, openData: true, tab: P.tab, speed: P.speed });
+    if (o.onSrc) o.onSrc(src === orig ? null : src);
+    build(P);
   }
   function play(P) {
     const b = P.el.querySelector('[data-pa="play"]'); if (b) { b.textContent = '⏸'; b.title = P.W.pause; }

@@ -14,7 +14,7 @@ CH({
   name: { neutral: T('Pseudokod: algorytmy liniowe', 'Pseudocode: linear algorithms'), bilety: T('Cennik w pseudokodzie: algorytmy liniowe', 'A price list in pseudocode: linear algorithms'), odkrywca: T('Dziennik wyprawy: pseudokod liniowy', 'The expedition log: linear pseudocode'), plywak: T('Plan treningu w pseudokodzie: liniowo', 'A training plan in pseudocode: linear') },
   topic: T('notacja pseudokodu: ←, div, mod, wczytaj, wypisz, funkcja, zwróć; NWW, przeliczanie jednostek', 'pseudocode notation: ←, div, mod, read, print, function, return; LCM, unit conversion'),
   lessons: [
-    LES('pl-notacja', T('Notacja pseudokodu', 'Pseudocode notation'), {
+    LES('pl-notacja', T('Notacja pseudokodu: przeliczanie jednostek', 'Pseudocode notation: unit conversions'), {
       theory: T(`<p><b>Pseudokod</b> to zapis algorytmu podobny do programu, ale bez szczegółów konkretnego języka (średników, typów, nawiasów klamrowych). Bloki wyznaczają <b>wcięcia</b>.</p>
 ${TABLE(['Pseudokod', 'Znaczenie', 'Przykład w C#'], [['x ← 5', 'przypisanie', 'x = 5;'], ['wczytaj n', 'wejście', 'n = int.Parse(Console.ReadLine());'], ['wypisz s', 'wyjście', 'Console.WriteLine(s);'], ['a div b, a mod b', 'dzielenie całkowite, reszta', 'a / b, a % b'], ['a ≠ b, a ≤ b', 'relacje', 'a != b, a <= b'], ['i, lub, nie', 'spójniki', '&&, ||, !'], ['funkcja f(x) … zwróć w', 'funkcja z wynikiem', 'static int F(int x) { … return w; }']])}
 <p>Przykład: przeliczenie prędkości z km/h na m/s (1 km/h = 1000 m / 3600 s).</p>
@@ -111,7 +111,7 @@ ${EXAM('exam sheets show pseudocode with ← and ask “what does the algorithm 
     print(a, b)`, 'b = a - b', 'b = b - a', T('Po a ← a + b stare a to a − b, a nie b − a.', 'After a ← a + b the old a is a − b, not b − a.'), { stdin: '3\n8\n' }),
       ],
     }),
-    LES('pl-funkcje', T('Funkcje w pseudokodzie: NWD i NWW', 'Functions in pseudocode: GCD and LCM'), {
+    LES('pl-funkcje', T('Funkcje: NWD, NWW, skracanie ułamków', 'Functions: GCD, LCM, reducing fractions'), {
       theory: T(`<p>Złożone algorytmy dzielimy na <b>funkcje</b>. Funkcja dostaje <b>parametry</b>, wykonuje obliczenia i <b>zwraca</b> wynik. Program główny tylko ją wywołuje.</p>
 <p><b>NWW</b> (najmniejsza wspólna wielokrotność) liczymy ze wzoru <code>NWW(a, b) = a · b / NWD(a, b)</code> – a NWD daje algorytm Euklidesa. Żeby uniknąć dużych liczb, najpierw dzielimy: <code>a div NWD(a, b) · b</code>.</p>
 ${REPR(NWW, { fn: 'nww' })}
@@ -158,7 +158,7 @@ main
     print(nww(12, 18))`, 'return a / nwd(a, b) * b', 'return a * b / nwd(a, b) / 2', T('NWW to a · b / NWD – bez dzielenia przez 2.', 'LCM is a · b / GCD – no division by 2.')),
       ],
     }),
-    LES('pl-liczby', T('Liczby i cyfry bez pętli', 'Numbers and digits without loops'), {
+    LES('pl-liczby', T('Cyfry i czas bez pętli: div i mod', 'Digits and time without loops: div and mod'), {
       theory: T(`<p>Wiele zadań na liczbach rozwiązuje się samymi działaniami div i mod. Przykłady:</p>
 <ul><li>ostatnie dwie cyfry: <code>n mod 100</code>,</li><li>pierwsza cyfra liczby czterocyfrowej: <code>n div 1000</code>,</li><li>zaokrąglenie w dół do pełnych dziesiątek: <code>n div 10 · 10</code>,</li><li>liczba pełnych opakowań po k sztuk i reszta: <code>n div k</code>, <code>n mod k</code>.</li></ul>
 ${REPR(`main

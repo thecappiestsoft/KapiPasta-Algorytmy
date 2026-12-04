@@ -31,7 +31,7 @@ CH({
   name: { neutral: T('Analiza algorytmów rekurencyjnych', 'Analysing recursive algorithms'), bilety: T('Kontrola biletów: ile to kosztuje?', 'Ticket inspection: what does it cost?'), odkrywca: T('Mapa wywołań: analiza rekurencji', 'A map of calls: analysing recursion'), plywak: T('Mierzymy czas: analiza rekurencji', 'Timing the laps: analysing recursion') },
   topic: T('śledzenie wywołań, stos wywołań i głębokość rekurencji, liczba wywołań, złożoność O(…), przepełnienie stosu, zamiana rekurencji na iterację', 'tracing calls, the call stack and recursion depth, the number of calls, O(…) complexity, stack overflow, turning recursion into iteration'),
   lessons: [
-    LES('ra-slad', T('Śledzenie wywołań i stos', 'Tracing calls and the stack'), {
+    LES('ra-slad', T('Stos wywołań i głębokość rekurencji', 'The call stack and recursion depth'), {
       theory: T(`<p>Każde wywołanie funkcji odkłada na <b>stos wywołań</b> ramkę z jej parametrami i zmiennymi. Ramka znika, gdy funkcja się zakończy. Instrukcje <b>przed</b> wywołaniem rekurencyjnym wykonują się „w drodze w dół”, a te <b>po</b> nim – „w drodze powrotnej”, w odwrotnej kolejności.</p>
 ${REPR(SLAD, { fn: 'odliczaj' })}
 <p><b>Głębokość rekurencji</b> to największa liczba ramek jednocześnie na stosie. Dla silni z n to n ramek. Gdy stos się skończy, program kończy się błędem <b>przepełnienia stosu</b> (<i>stack overflow</i>) – najczęściej przez brak lub zły warunek zakończenia.</p>
@@ -102,7 +102,7 @@ main
     odliczaj(3)`, '    odliczaj(n - 1)', '    odliczaj(n + 1)', T('Przy n + 1 nigdy nie dojdziemy do 0 – rekurencja bez końca przepełni stos.', 'With n + 1 we never reach 0 – endless recursion overflows the stack.'), { cause: true }),
       ],
     }),
-    LES('ra-zlozonosc', T('Liczba wywołań i złożoność', 'The number of calls and complexity'), {
+    LES('ra-zlozonosc', T('Liczba wywołań i złożoność: Fibonacci, Hanoi, szybka potęga', 'Calls and complexity: Fibonacci, Hanoi, fast power'), {
       theory: T(`<p>Czas działania algorytmu rekurencyjnego zależy od <b>liczby wywołań</b> i pracy w każdym z nich. Opisujemy go <b>notacją O</b> – jak szybko rośnie czas, gdy rośnie n.</p>
 ${TABLE(['Algorytm', 'Wywołań', 'Złożoność'], [['silnia(n)', 'n', 'O(n)'], ['NWD Euklidesa', 'ok. log n', 'O(log n)'], ['szybkie potęgowanie', 'ok. log₂ n', 'O(log n)'], ['wyszukiwanie binarne', 'ok. log₂ n', 'O(log n)'], ['Fibonacci „naiwnie”', 'ok. 1,6ⁿ', 'O(2ⁿ)'], ['wieże Hanoi', '2ⁿ − 1 ruchów', 'O(2ⁿ)'], ['Fibonacci ze spamiętywaniem', 'ok. 2n', 'O(n)']])}
 <p>Liczbę wywołań też można policzyć rekurencyjnie: wywołanie fib(n) to 1 + wywołania fib(n − 1) + wywołania fib(n − 2).</p>
@@ -166,7 +166,7 @@ main
     print(potega(3, 13))`, T('aⁿ = a^(n/2) · a^(n/2) · a dla nieparzystego n.', 'aⁿ = a^(n/2) · a^(n/2) · a for odd n.'), { alt: [['a * p * p', 'p * a * p']] }),
       ],
     }),
-    LES('ra-iteracja', T('Z rekurencji na iterację', 'From recursion to iteration'), {
+    LES('ra-iteracja', T('Z rekurencji na iterację: silnia, Hanoi, potęgowanie', 'From recursion to iteration: factorial, Hanoi, power'), {
       theory: T(`<p>Gdy wywołanie rekurencyjne jest <b>ostatnią</b> operacją (tzw. rekurencja ogonowa), łatwo zamienić je na pętlę: parametry wywołania stają się nowymi wartościami zmiennych.</p>
 ${TABLE(['Rekurencyjnie', 'Iteracyjnie'], [['silnia(n) = n · silnia(n − 1)', 'w = 1; dla i = 2..n: w = w · i'], ['nwd(a, b) = nwd(b, a mod b)', 'dopóki b ≠ 0: (a, b) = (b, a mod b)'], ['suma(n) = n + suma(n − 1)', 's = 0; dla i = 1..n: s = s + i']])}
 ${REPR(SILNIA_I, { fn: 'silnia' })}

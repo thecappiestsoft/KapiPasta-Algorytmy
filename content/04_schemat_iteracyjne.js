@@ -31,7 +31,7 @@ CH({
   name: { neutral: T('Schematy blokowe: algorytmy iteracyjne', 'Flowcharts: iterative algorithms'), bilety: T('Pociąg za pociągiem: pętle', 'Train after train: loops'), odkrywca: T('Krok za krokiem po szlaku: pętle', 'Step by step on the trail: loops'), plywak: T('Długość za długością: pętle', 'Length after length: loops') },
   topic: T('pętla w schemacie: warunek na początku i na końcu, licznik, sumowanie, zliczanie, NWD, silnia, liczby pierwsze', 'loops in flowcharts: condition at the start and at the end, a counter, summing, counting, GCD, factorial, primes'),
   lessons: [
-    LES('si-petla', T('Pętla z warunkiem na początku', 'A loop with the condition at the start'), {
+    LES('si-petla', T('Pętla „dopóki”: NWD Euklidesa, cyfry liczby', 'The while loop: Euclid’s GCD, digits'), {
       theory: T(`<p><b>Iteracja</b> to powtarzanie kroków. W schemacie blokowym pętla to strzałka, która <b>wraca</b> do wcześniejszego rombu. Gdy warunek jest prawdziwy (TAK), wykonujemy <b>ciało pętli</b> i wracamy; gdy fałszywy (NIE) – wychodzimy z pętli.</p>
 ${REPR(`main
     n: int = read_int()
@@ -124,7 +124,7 @@ main
     print(nwd(48, 18))`, 'while a != b', 'while a > b', T('Pętla ma działać, dopóki liczby są różne – z warunkiem a > b zatrzyma się za wcześnie (gdy a < b).', 'The loop must run while the numbers differ – with a > b it stops too early (when a < b).')),
       ],
     }),
-    LES('si-licznik', T('Pętla z licznikiem', 'A counting loop'), {
+    LES('si-licznik', T('Pętla „dla”: silnia, potęga, dzielniki, Fibonacci', 'The for loop: factorial, power, divisors, Fibonacci'), {
       theory: T(`<p>Gdy z góry wiemy, ile razy powtórzyć kroki, używamy pętli <b>„dla”</b> (for) z <b>licznikiem</b>. W schemacie rozpisuje się ją na trzy bloki: nadanie wartości licznikowi, romb z warunkiem i zwiększenie licznika na końcu ciała.</p>
 ${REPR(SILNIA_IT, { fn: 'silnia' })}
 <p>Typowe zastosowania: <b>sumowanie</b> (s ← s + …), <b>iloczyn</b> (silnia, potęga), <b>zliczanie</b> (k ← k + 1, gdy warunek spełniony).</p>
@@ -205,7 +205,7 @@ main
     print(silnia(5))`, 'w: long = 1', 'w: long = 0', T('Iloczyn zaczynamy od 1 – mnożenie przez 0 zawsze daje 0.', 'A product starts at 1 – multiplying by 0 always gives 0.')),
       ],
     }),
-    LES('si-pierwsze', T('Warunek na końcu i liczby pierwsze', 'The condition at the end and primes'), {
+    LES('si-pierwsze', T('Pętla „powtarzaj”: liczby pierwsze i doskonałe', 'The do-while loop: prime and perfect numbers'), {
       theory: T(`<p>Pętla <b>„powtarzaj … dopóki”</b> (do … while) sprawdza warunek <b>po</b> obrocie – ciało wykona się zawsze co najmniej raz. W schemacie romb stoi <b>na końcu</b> pętli, a strzałka TAK wraca na jej początek.</p>
 ${REPR(`main
     s: int = 0

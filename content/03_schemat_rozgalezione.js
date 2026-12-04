@@ -17,7 +17,7 @@ CH({
   name: { neutral: T('Schematy blokowe: algorytmy rozgałęzione', 'Flowcharts: branching algorithms'), bilety: T('Bilet normalny czy ulgowy? Rozgałęzienia', 'Full fare or reduced? Branching'), odkrywca: T('Rozwidlenie szlaku: rozgałęzienia', 'A fork in the trail: branching'), plywak: T('Start czy falstart? Rozgałęzienia', 'Start or false start? Branching') },
   topic: T('warunek (romb), TAK/NIE, warunki złożone (i, lub, nie), zagnieżdżanie, wybór wielokrotny', 'the condition (diamond), YES/NO, compound conditions (and, or, not), nesting, multiple choice'),
   lessons: [
-    LES('sr-warunek', T('Romb: warunek prosty', 'The diamond: a simple condition'), {
+    LES('sr-warunek', T('Romb: maksimum, moduł, parzystość', 'The diamond: maximum, absolute value, parity'), {
       theory: T(`<p>Algorytm <b>rozgałęziony</b> wybiera dalszą drogę zależnie od <b>warunku</b>. W schemacie warunek wpisujemy w <b>romb</b> – ma on dwa wyjścia: <b>TAK</b> (warunek prawdziwy) i <b>NIE</b> (fałszywy). Obie drogi łączą się potem z powrotem.</p>
 ${REPR(`main
     a: int = read_int()
@@ -119,7 +119,7 @@ ${EXAM('a common mistake: in code comparison is <code>==</code>, a single <code>
         print(b)`, 'if a > b', 'if a < b', T('Szukamy większej liczby – warunek ma być a > b.', 'We want the larger number – the condition must be a > b.'), { stdin: '7\n12\n' }),
       ],
     }),
-    LES('sr-zlozone', T('Warunki złożone i zagnieżdżone', 'Compound and nested conditions'), {
+    LES('sr-zlozone', T('Warunki złożone: max z 3, rok przestępny, trójkąt', 'Compound conditions: max of 3, leap year, triangle'), {
       theory: T(`<p>Warunki łączymy spójnikami logicznymi:</p>
 ${TABLE(['Spójnik', 'Pseudokod', 'C++ / C# / Java', 'Python', 'Prawdziwy, gdy…'], [['koniunkcja', 'i', '&&', 'and', 'oba warunki są prawdziwe'], ['alternatywa', 'lub', '||', 'or', 'co najmniej jeden jest prawdziwy'], ['negacja', 'nie', '!', 'not', 'warunek jest fałszywy']])}
 <p>Przykład: rok jest <b>przestępny</b>, gdy dzieli się przez 4 i nie dzieli przez 100, albo dzieli się przez 400. Można to zapisać jednym warunkiem złożonym albo kilkoma rombami jeden po drugim (<b>zagnieżdżenie</b>):</p>
@@ -201,7 +201,7 @@ main
     print(maks3(4, 2, 3))`, 'if c > m', 'if c > b', T('Trzecią liczbę porównujemy z dotychczasowym maksimum m, a nie z b.', 'The third number is compared with the current maximum m, not with b.')),
       ],
     }),
-    LES('sr-wybor', T('Wybór wielokrotny', 'Multiple choice'), {
+    LES('sr-wybor', T('Wybór wielokrotny: oceny, kalkulator, delta', 'Multiple choice: grades, calculator, discriminant'), {
       theory: T(`<p>Gdy możliwości jest więcej niż dwie, łączymy romby w <b>łańcuch</b>: „jeżeli … w przeciwnym razie jeżeli … w przeciwnym razie”. Sprawdzamy warunki po kolei – wykonuje się <b>pierwsza</b> gałąź z prawdziwym warunkiem.</p>
 <p>Przykład: cena biletu zależna od wieku (do 4 lat – 0 zł, do 18 – 5 zł, od 65 – 4 zł, pozostali – 10 zł).</p>
 ${REPR(`func cena_biletu(wiek: int) -> int

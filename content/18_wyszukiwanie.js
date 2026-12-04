@@ -194,7 +194,7 @@ CH({
   name: { neutral: T('Wyszukiwanie i struktury danych', 'Searching and data structures'), bilety: T('Gdzie jest mój bilet? Wyszukiwanie', 'Where is my ticket? Searching'), odkrywca: T('Szlaki i mapy: wyszukiwanie i grafy', 'Trails and maps: searching and graphs'), plywak: T('Tory i sztafety: wyszukiwanie i struktury', 'Lanes and relays: searching and structures') },
   topic: T('wyszukiwanie liniowe, z wartownikiem, binarne, interpolacyjne; min i max, lider, operacje na tablicach; stos (nawiasy, ONP), kolejka; grafy: BFS, DFS, Dijkstra, minimalne drzewo rozpinające (Prim, Kruskal); drzewo BST', 'linear search, with a sentinel, binary, interpolation; min and max, the leader, array operations; the stack (brackets, RPN), the queue; graphs: BFS, DFS, Dijkstra, minimum spanning tree (Prim, Kruskal); the BST'),
   lessons: [
-    LES('wy-tablice', T('Wyszukiwanie w tablicy', 'Searching an array'), {
+    LES('wy-tablice', T('Wyszukiwanie liniowe, z wartownikiem, binarne, interpolacyjne', 'Linear, sentinel, binary, interpolation search'), {
       theory: T(`<p><b>Wyszukiwanie liniowe</b> sprawdza elementy po kolei – działa dla każdej tablicy, O(n).</p>
 ${REPR(LINIOWE, { fn: 'liniowe' })}
 <p><b>Wartownik</b>: na końcu tablicy (w dodatkowej komórce) wstawiamy szukaną liczbę. Pętla na pewno ją znajdzie, więc nie trzeba w każdym kroku sprawdzać, czy nie wyszliśmy poza tablicę – jedno porównanie mniej na krok.</p>
@@ -267,7 +267,7 @@ main
     print(binarne(t, 91))`, '    while lewy <= prawy', '    while lewy < prawy', T('Gdy lewy == prawy, został jeszcze jeden element do sprawdzenia.', 'When lewy == prawy one element is still left to check.')),
       ],
     }),
-    LES('wy-operacje', T('Min, max, lider i operacje na tablicach', 'Min, max, the leader and array operations'), {
+    LES('wy-operacje', T('Lider, min i max, odwracanie, duplikaty', 'The leader, min and max, reversing, duplicates'), {
       theory: T(`<p><b>Minimum i maksimum jednocześnie</b>: zwykłe dwa przejścia to ok. 2n porównań. Porównując elementy <b>parami</b> (mniejszy z pary z minimum, większy z maksimum) wystarczy ok. 1,5n porównań.</p>
 <p><b>Lider</b> tablicy to wartość występująca w więcej niż połowie elementów. Algorytm Boyera–Moore’a (głosowania): trzymamy kandydata i licznik; równy element zwiększa licznik, różny zmniejsza, przy zerze nowy kandydat. Na końcu sprawdzamy, czy kandydat naprawdę jest liderem. O(n) i stała pamięć!</p>
 ${REPR(LIDER, { fn: 'lider', only: ['code', 'pseudo'] })}
@@ -351,7 +351,7 @@ main
     print(lider(t))`, '    if 2 * k > len(t)', '    if k > 0', T('Kandydat jest liderem tylko, gdy występuje w ponad połowie elementów.', 'The candidate is the leader only if it occurs in more than half.')),
       ],
     }),
-    LES('wy-stos', T('Stos i kolejka', 'The stack and the queue'), {
+    LES('wy-stos', T('Stos i kolejka: nawiasy, ONP', 'The stack and the queue: brackets, RPN'), {
       theory: T(`<p><b>Stos</b> (LIFO – ostatni wszedł, pierwszy wyjdzie): operacje <i>push</i> (połóż na wierzch) i <i>pop</i> (zdejmij z wierzchu). W tablicy wystarczy indeks szczytu.</p>
 <p>Zastosowanie: <b>sprawdzanie nawiasów</b> – otwierający kładziemy na stos, zamykający musi pasować do wierzchu stosu.</p>
 ${REPR(NAWIASY, { fn: 'nawiasy', only: ['code', 'pseudo'] })}
@@ -438,7 +438,7 @@ main
         print("błędne")`, '    return szczyt == 0', '    return true', T('Na końcu stos musi być pusty – inaczej został niezamknięty nawias.', 'At the end the stack must be empty – otherwise a bracket is unclosed.')),
       ],
     }),
-    LES('wy-grafy', T('Grafy: BFS, Dijkstra, drzewo rozpinające', 'Graphs: BFS, Dijkstra, spanning tree'), {
+    LES('wy-grafy', T('Grafy: BFS, Dijkstra, Prim, drzewo BST', 'Graphs: BFS, Dijkstra, Prim, BST'), {
       theory: T(`<p><b>Graf</b> to wierzchołki połączone krawędziami. Zapisujemy go <b>macierzą sąsiedztwa</b>: g[v][u] = 1 (albo waga krawędzi), 0 = brak krawędzi.</p>
 <p><b>BFS</b> (przeszukiwanie wszerz) odwiedza wierzchołki warstwami: najpierw sąsiadów startu, potem ich sąsiadów… Używa <b>kolejki</b> i wyznacza najmniejszą liczbę krawędzi do każdego wierzchołka. <b>DFS</b> (w głąb) poznaliśmy przy rekurencji – używa stosu.</p>
 ${REPR(BFS, { fn: 'bfs', only: ['code', 'pseudo'] })}

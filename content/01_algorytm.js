@@ -4,7 +4,7 @@ CH({
   name: { neutral: T('Co to jest algorytm?', 'What is an algorithm?'), bilety: T('Kasa biletowa: pierwszy algorytm', 'Ticket office: the first algorithm'), odkrywca: T('Mapa skarbów: pierwszy algorytm', 'Treasure map: the first algorithm'), plywak: T('Plan treningu: pierwszy algorytm', 'Training plan: the first algorithm') },
   topic: T('algorytm, cechy algorytmu, dane i wynik, sposoby zapisu', 'algorithm, its properties, input and output, ways of writing it'),
   lessons: [
-    LES('alg-cechy', T('Algorytm i jego cechy', 'An algorithm and its properties'), {
+    LES('alg-cechy', T('Cechy algorytmu: cena, obwód, średnia', 'Features of an algorithm: price, perimeter, average'), {
       theory: T(`<p><b>Algorytm</b> to skończony, uporządkowany ciąg jasno określonych kroków, który prowadzi od <b>danych wejściowych</b> do <b>wyniku</b>. Przepis na naleśniki, instrukcja kupna biletu w automacie i program w C# – to wszystko algorytmy.</p>
 <p>Każdy algorytm opisujemy przez <b>specyfikację</b>: co dostaje (dane) i co ma oddać (wynik). Dopiero potem zapisujemy kroki.</p>
 ${TABLE(['Cecha', 'Co znaczy'], [
@@ -81,7 +81,7 @@ ${EXAM('theory questions often list the properties – remember <b>finiteness</b
     return (a + b + c) / 3.0`, 'srednia', [[1, 2, 3], [1, 2, 2], [0, 0, 1], [10, 20, 31]], { hint: T('Dziel przez <code>3.0</code>, a nie przez <code>3</code> – inaczej wynik będzie całkowity.', 'Divide by <code>3.0</code>, not <code>3</code> – otherwise the result is an integer.') }),
       ],
     }),
-    LES('alg-zapis', T('Sposoby zapisu algorytmu', 'Ways to write an algorithm'), {
+    LES('alg-zapis', T('Zapis algorytmu: NWD i NWW', 'Writing an algorithm: GCD and LCM'), {
       theory: T(`<p>Ten sam algorytm można zapisać na kilka sposobów:</p>
 <ul><li><b>opis słowny</b> – zwykłe zdania (łatwy, ale często niejednoznaczny),</li>
 <li><b>lista kroków</b> – ponumerowane kroki K1, K2, … z instrukcjami „przejdź do Kn”,</li>
@@ -201,7 +201,7 @@ main
     return long(a) / x * b`, 'nww', [[4, 6], [7, 5], [12, 36], [1, 1], [100000, 99999]]),
       ],
     }),
-    LES('alg-problem', T('Od problemu do programu', 'From a problem to a program'), {
+    LES('alg-problem', T('Od problemu do programu: sumy, cyfry, liczba od tyłu', 'From problem to program: sums, digits, reversed number'), {
       theory: T(`<p>Rozwiązując zadanie, przechodzimy przez etapy:</p>
 <ol><li><b>Sformułowanie problemu</b> i <b>specyfikacja</b> (dane, wynik, ograniczenia).</li>
 <li><b>Wybór metody</b> (np. wzór, pętla, rekurencja).</li>

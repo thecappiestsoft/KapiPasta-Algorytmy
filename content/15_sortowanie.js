@@ -138,7 +138,7 @@ CH({
   name: { neutral: T('Sortowanie', 'Sorting'), bilety: T('Porządek w kolejce do kasy: sortowanie', 'Order in the ticket queue: sorting'), odkrywca: T('Katalogowanie znalezisk: sortowanie', 'Cataloguing finds: sorting'), plywak: T('Ranking zawodników: sortowanie', 'Ranking the swimmers: sorting') },
   topic: T('sortowanie bąbelkowe, przez wybieranie, przez wstawianie, Shella, przez zliczanie, kubełkowe, scalanie tablic, przez scalanie, szybkie, przez kopcowanie; „dziel i zwyciężaj”; złożoność i stabilność', 'bubble, selection, insertion, Shell, counting, bucket sort, merging arrays, merge sort, quicksort, heap sort; divide and conquer; complexity and stability'),
   lessons: [
-    LES('so-proste', T('Sortowania proste: bąbelkowe, wybieranie, wstawianie', 'Simple sorts: bubble, selection, insertion'), {
+    LES('so-proste', T('Sortowanie bąbelkowe, przez wybieranie i wstawianie', 'Bubble, selection and insertion sort'), {
       theory: T(`<p><b>Sortowanie bąbelkowe</b>: porównujemy sąsiadów i zamieniamy, gdy są w złej kolejności. Po każdym przebiegu największy element „wypływa” na koniec.</p>
 ${REPR(BABEL, { fn: 'babelkowe' })}
 <p><b>Sortowanie przez wybieranie</b>: znajdź najmniejszy element w nieposortowanej części i zamień go z pierwszym jej elementem.</p>
@@ -206,7 +206,7 @@ main
         BUG(2, WSTAW + SORT_MAIN('wstawianie'), '        while j >= 0 and t[j] > x', '        while j > 0 and t[j] > x', T('Warunek j > 0 nigdy nie porównuje x z t[0] – najmniejszy element nie trafi na początek.', 'The condition j > 0 never compares x with t[0] – the smallest element never reaches the front.')),
       ],
     }),
-    LES('so-shell', T('Shell, zliczanie, kubełki', 'Shell, counting, buckets'), {
+    LES('so-shell', T('Sortowanie Shella, przez zliczanie i kubełkowe', 'Shell, counting and bucket sort'), {
       theory: T(`<p><b>Sortowanie Shella</b> to wstawianie z „odstępem” h: najpierw sortujemy elementy odległe o h, potem zmniejszamy h aż do 1. Duże elementy szybko przeskakują daleko.</p>
 ${REPR(SHELL, { fn: 'shell', only: ['code', 'pseudo'] })}
 <p><b>Sortowanie przez zliczanie</b> działa dla liczb całkowitych z małego zakresu 0…maks: liczymy, ile razy wystąpiła każda wartość, i wypisujemy je po kolei. Złożoność O(n + maks) – <b>bez porównywania</b> elementów!</p>
@@ -274,7 +274,7 @@ main
         BUG(3, SHELL + SORT_MAIN('shell'), '        h = h / 2', '        h = h - 2', T('Odstęp musi skończyć się na 1; przy odejmowaniu 2 może przeskoczyć z 2 na 0 i pominąć h = 1… albo nigdy nie dojść do zera.', 'The gap must end at 1; subtracting 2 can jump from 2 to 0 and skip h = 1… or never reach zero.')),
       ],
     }),
-    LES('so-dziel', T('Dziel i zwyciężaj: scalanie i sortowanie szybkie', 'Divide and conquer: merge sort and quicksort'), {
+    LES('so-dziel', T('Sortowanie przez scalanie i szybkie (dziel i zwyciężaj)', 'Merge sort and quicksort (divide and conquer)'), {
       theory: T(`<p>Metoda <b>„dziel i zwyciężaj”</b>: podziel problem na mniejsze części, rozwiąż je (rekurencyjnie) i połącz wyniki.</p>
 <p><b>Scalanie dwóch posortowanych tablic</b>: porównujemy pierwsze nieużyte elementy obu tablic i mniejszy przepisujemy do wyniku – O(n + m).</p>
 ${REPR(SCAL2, { fn: 'scal', only: ['code', 'pseudo'] })}
@@ -342,7 +342,7 @@ main
     print()`, '    while j < len(b)', '    while j < len(a)', T('Resztę tablicy b kopiujemy, dopóki j < len(b).', 'Copy the rest of b while j < len(b).')),
       ],
     }),
-    LES('so-kopiec', T('Sortowanie przez kopcowanie i porównanie', 'Heap sort and comparison'), {
+    LES('so-kopiec', T('Sortowanie przez kopcowanie, porównanie metod', 'Heap sort, comparing the methods'), {
       theory: T(`<p><b>Kopiec</b> (max) to drzewo binarne zapisane w tablicy: dzieci elementu i są na pozycjach 2i + 1 i 2i + 2, a każdy rodzic jest ≥ od swoich dzieci. Największy element jest więc w t[0].</p>
 <p><b>Sortowanie przez kopcowanie</b>: zbuduj kopiec, a potem n − 1 razy zamień korzeń (maksimum) z ostatnim elementem kopca, zmniejsz kopiec o 1 i <b>przesiej</b> nowy korzeń w dół. Zawsze O(n log n) i bez dodatkowej tablicy.</p>
 ${REPR(KOPIEC, { fn: 'kopcowanie', only: ['code', 'pseudo'] })}

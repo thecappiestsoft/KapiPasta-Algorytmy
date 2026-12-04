@@ -30,7 +30,7 @@ CH({
   name: { neutral: T('Podstawowe algorytmy rekurencyjne', 'Basic recursive algorithms'), bilety: T('Bilet w bilecie: rekurencja', 'A ticket inside a ticket: recursion'), odkrywca: T('Mapa na mapie: rekurencja', 'A map inside a map: recursion'), plywak: T('Basen w basenie: rekurencja', 'A pool inside a pool: recursion') },
   topic: T('funkcja wywołująca samą siebie, warunek zakończenia, silnia, potęga, Fibonacci, NWD, wieże Hanoi', 'a function calling itself, the stop condition, factorial, power, Fibonacci, GCD, the towers of Hanoi'),
   lessons: [
-    LES('rp-idea', T('Idea rekurencji', 'The idea of recursion'), {
+    LES('rp-idea', T('Idea rekurencji: silnia, NWD, suma cyfr', 'The idea of recursion: factorial, GCD, digit sum'), {
       theory: T(`<p><b>Rekurencja</b> to sytuacja, w której funkcja <b>wywołuje samą siebie</b> dla mniejszego problemu. Każda funkcja rekurencyjna ma dwie części:</p>
 <ul><li><b>warunek zakończenia</b> (przypadek bazowy) – najprostszy przypadek, który znamy od razu (np. 1! = 1),</li>
 <li><b>krok rekurencyjny</b> – sprowadzenie problemu do mniejszego (n! = n · (n − 1)!).</li></ul>
@@ -82,7 +82,7 @@ main
     print(silnia(5))`, 'return n * silnia(n - 1)', 'return n * silnia(n)', T('Rekurencja musi zmniejszać problem – silnia(n) wywołująca silnia(n) nigdy się nie skończy.', 'Recursion must make the problem smaller – factorial(n) calling factorial(n) never ends.'), { cause: true }),
       ],
     }),
-    LES('rp-fib', T('Fibonacci i potęgowanie', 'Fibonacci and powers'), {
+    LES('rp-fib', T('Rekurencyjnie: Fibonacci, potęga, system binarny', 'Recursively: Fibonacci, power, binary'), {
       theory: T(`<p><b>Ciąg Fibonacciego</b>: F(0) = 0, F(1) = 1, F(n) = F(n − 1) + F(n − 2). Definicja jest sama w sobie rekurencyjna – kod to jej dosłowny zapis:</p>
 ${REPR(FIB_R, { fn: 'fib' })}
 <p>Uwaga: ta wersja jest bardzo <b>wolna</b> – fib(5) liczy fib(3) dwa razy, fib(2) trzy razy… Liczba wywołań rośnie wykładniczo (o tym w dziale „Analiza algorytmów rekurencyjnych”).</p>
@@ -145,7 +145,7 @@ main
     print(fib(6))`, 'return fib(n - 1) + fib(n - 2)', 'return fib(n - 1) + fib(n - 1)', T('Wyraz to suma dwóch POPRZEDNICH: n − 1 i n − 2.', 'A term is the sum of the two PREVIOUS ones: n − 1 and n − 2.')),
       ],
     }),
-    LES('rp-hanoi', T('Wieże Hanoi i napisy', 'The towers of Hanoi and strings'), {
+    LES('rp-hanoi', T('Wieże Hanoi, odwracanie napisu, palindrom', 'Towers of Hanoi, reversing a string, palindrome'), {
       theory: T(`<p><b>Wieże Hanoi</b>: przenieś n krążków z pręta 1 na pręt 3, przenosząc po jednym krążku i nigdy nie kładąc większego na mniejszy. Rozwiązanie rekurencyjne jest zaskakująco krótkie:</p>
 <ol><li>przenieś n − 1 krążków z pręta źródłowego na pomocniczy,</li><li>przenieś największy krążek na docelowy,</li><li>przenieś n − 1 krążków z pomocniczego na docelowy.</li></ol>
 ${REPR(HANOI, { fn: 'hanoi' })}

@@ -52,7 +52,7 @@ CH({
   name: { neutral: T('Szyfrowanie', 'Encryption'), bilety: T('Tajne kody biletów: szyfrowanie', 'Secret ticket codes: encryption'), odkrywca: T('Tajemnicze inskrypcje: szyfrowanie', 'Mysterious inscriptions: encryption'), plywak: T('Tajna taktyka trenera: szyfrowanie', 'The coach’s secret tactics: encryption') },
   topic: T('szyfry podstawieniowe (Cezar, GADERYPOLUKI, Atbash, Vigenère), szyfry przestawieniowe (płotkowy, kolumnowy), łamanie szyfru Cezara, kryptografia klucza symetrycznego i asymetrycznego', 'substitution ciphers (Caesar, GADERYPOLUKI, Atbash, Vigenère), transposition ciphers (rail fence, columnar), breaking Caesar, symmetric and asymmetric keys'),
   lessons: [
-    LES('sz-cezar', T('Szyfry podstawieniowe: Cezar i GADERYPOLUKI', 'Substitution ciphers: Caesar and GADERYPOLUKI'), {
+    LES('sz-cezar', T('Szyfr Cezara, Atbash, GADERYPOLUKI', 'Caesar, Atbash, GADERYPOLUKI'), {
       theory: T(`<p><b>Szyfr podstawieniowy</b> zamienia każdą literę na inną. <b>Szyfr Cezara</b> przesuwa litery w alfabecie o k pozycji (dla k = 3: A → D, B → E, …, Z → C). Alfabet „zawija się” dzięki reszcie z dzielenia przez 26:</p>
 ${REPR(CEZAR, { fn: 'cezar' })}
 <p>Odszyfrowanie to przesunięcie o 26 − k. Szyfr Cezara łatwo złamać: wystarczy sprawdzić 25 kluczy (<b>atak siłowy</b>) albo porównać częstość liter.</p>
@@ -131,7 +131,7 @@ ${KEY('The key is the secret needed to decrypt. In the Caesar cipher the key is 
         BUG(2, CEZAR + CMAIN('cezar("XYZ", 3)'), "            c = chr((ord(c) - ord('A') + k) % 26 + ord('A'))", "            c = chr((ord(c) + k) % 26 + ord('A'))", T('Najpierw trzeba odjąć kod A, by litery miały numery 0–25.', 'First subtract the code of A so letters are numbered 0–25.')),
       ],
     }),
-    LES('sz-przest', T('Szyfry przestawieniowe', 'Transposition ciphers'), {
+    LES('sz-przest', T('Szyfry przestawieniowe: płotkowy i kolumnowy', 'Transposition ciphers: rail fence and columnar'), {
       theory: T(`<p><b>Szyfr przestawieniowy</b> nie zmienia liter, tylko ich <b>kolejność</b>.</p>
 <p><b>Szyfr płotkowy</b> (<i>rail fence</i>) zapisuje tekst zygzakiem w k wierszach, a potem odczytuje wiersz po wierszu. Dla k = 3 tekst „KAPIBARA” wygląda tak:</p>
 <pre>K . . . B . . .
@@ -183,7 +183,7 @@ ${REPR(KOLUMNY, { fn: 'kolumnowy' })}`),
         BUG(2, KOLUMNY + CMAIN('kolumnowy("ALAMAKOTA", 3)'), '            i += k', '            i += 1', T('W tej samej kolumnie kolejny znak jest k pozycji dalej.', 'In the same column the next character is k positions further.')),
       ],
     }),
-    LES('sz-vigenere', T('Vigenère i współczesna kryptografia', 'Vigenère and modern cryptography'), {
+    LES('sz-vigenere', T('Szyfr Vigenère’a, klucze i funkcje skrótu', 'Vigenère, keys and hash functions'), {
       theory: T(`<p><b>Szyfr Vigenère’a</b> to wiele szyfrów Cezara naraz: klucz jest słowem, a i-ta litera tekstu przesuwa się o numer litery klucza (A = 0, B = 1, …). Klucz powtarzamy w kółko.</p>
 ${TABLE(['Tekst', 'K', 'A', 'P', 'I'], [['Klucz', 'L', 'O', 'S', 'L'], ['Przesunięcie', '11', '14', '18', '11'], ['Szyfr', 'V', 'O', 'H', 'T']])}
 ${REPR(VIGENERE, { fn: 'vigenere' })}

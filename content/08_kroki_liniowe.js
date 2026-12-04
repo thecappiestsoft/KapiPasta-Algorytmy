@@ -8,7 +8,7 @@ CH({
   name: { neutral: T('Lista kroków: algorytmy liniowe', 'List of steps: linear algorithms'), bilety: T('Instrukcja automatu biletowego: lista kroków', 'Ticket machine instructions: a list of steps'), odkrywca: T('Instrukcja z mapy: lista kroków', 'Map instructions: a list of steps'), plywak: T('Rozgrzewka krok po kroku: lista kroków', 'A warm-up step by step: a list of steps') },
   topic: T('numerowane kroki K1, K2, …, dane i wynik, „Zakończ”, przekład listy kroków na schemat i kod', 'numbered steps S1, S2, …, input and output, “Stop”, turning a list of steps into a flowchart and code'),
   lessons: [
-    LES('kl-zapis', T('Jak zapisać listę kroków', 'How to write a list of steps'), {
+    LES('kl-zapis', T('Lista kroków: pole trapezu, cena przejazdu', 'Step lists: trapezium area, fare'), {
       theory: T(`<p><b>Lista kroków</b> to ponumerowane polecenia K1, K2, K3… wykonywane po kolei. Na początku podajemy <b>dane</b> i <b>wynik</b> (specyfikację), a ostatnim krokiem jest <b>„Zakończ”</b>.</p>
 <pre class="plain">Dane: a, b, h – podstawy i wysokość trapezu
 Wynik: P – pole trapezu
@@ -109,7 +109,7 @@ ${EXAM('lists of steps appear in questions like “which step must be changed so
     print(fmt(p, 1))`, 'p: double', 'p: double = a + b * h / 2.0', T('Bez nawiasu mnożymy tylko b przez h.', 'Without brackets only b is multiplied by h.'), { stdin: '6\n4\n3\n' }),
       ],
     }),
-    LES('kl-dane', T('Dane, wynik i przeliczenia', 'Input, output and conversions'), {
+    LES('kl-dane', T('Przeliczenia: waluty, jednostki, tempo', 'Conversions: currency, units, pace'), {
       theory: T(`<p>Dobrze napisana lista kroków zaczyna się od specyfikacji – to umowa, co algorytm dostaje i co oddaje. Przykład: przeliczenie kwoty na euro po kursie (kurs w groszach za euro, wynik w eurocentach, zaokrąglony w dół).</p>
 <pre class="plain">Dane: zl – kwota w groszach (liczba naturalna), kurs – cena 1 € w groszach
 Wynik: eurocenty
@@ -168,7 +168,7 @@ main
     print(na_eurocenty(10000, 432))`, 'return zl * 100 / kurs', 'return zl / kurs * 100', T('Najpierw mnożymy, potem dzielimy całkowicie – inaczej gubimy całą część ułamkową (100 · 23 zamiast 2314).', 'Multiply first, then divide – otherwise the fraction is lost (100 · 23 instead of 2314).')),
       ],
     }),
-    LES('kl-kod', T('Od listy kroków do kodu', 'From a list of steps to code'), {
+    LES('kl-kod', T('Od listy kroków do kodu: sumy ciągów (Gauss)', 'From a step list to code: sums of sequences (Gauss)'), {
       theory: T(`<p>Każdy krok listy zamieniamy na instrukcję programu: „Wczytaj” → wczytanie, „x ← …” → przypisanie, „Wypisz” → wypisanie. Krok „Zakończ” to koniec programu głównego (albo zwrócenie wyniku w funkcji).</p>
 ${TABLE(['Krok', 'Python', 'C#'], [['Wczytaj n.', 'n = int(input())', 'int n = int.Parse(Console.ReadLine());'], ['s ← n · (n + 1) div 2.', 's = n * (n + 1) // 2', 'int s = n * (n + 1) / 2;'], ['Wypisz s.', 'print(s)', 'Console.WriteLine(s);'], ['Zakończ.', '(koniec pliku)', '}']])}
 ${REPR(`main

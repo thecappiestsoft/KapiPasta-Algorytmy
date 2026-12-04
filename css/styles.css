@@ -86,6 +86,7 @@ body{--ok:#3fa45b;--bad:#e5534b;--warn:#e0a52b;--r:8px}
 .tabs::-webkit-scrollbar{display:none}
 .tab{display:flex;align-items:center;gap:6px;padding:8px 10px 7px 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);white-space:nowrap;font-size:13px}
 .tab.on{color:var(--text);border-bottom-color:var(--accent);background:var(--editor)}
+.tab .tnm{max-width:220px;overflow:hidden;text-overflow:ellipsis}
 .tab .x{opacity:.5;font-size:12px;padding:0 3px;border-radius:4px}
 .tab .x:hover{opacity:1;background:var(--hover)}
 .editor-scroll{flex:1;overflow:auto;background:var(--editor);scroll-behavior:smooth}
@@ -755,6 +756,15 @@ table.tt{border-collapse:collapse;margin:10px 0;font-size:13px;width:100%}table.
 .ap-speed input{width:120px;accent-color:var(--accent)}
 .ap-in{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap;font-size:13px}
 .ap-in textarea{font-family:'JetBrains Mono',monospace;font-size:13px;width:160px;border:1px solid var(--line);background:var(--editor);color:var(--text);border-radius:6px;padding:4px 6px}
+.ap-dedit{display:block;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--panel)}
+.ap-dedit summary{cursor:pointer;font-weight:600}
+.ap-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 12px;margin:8px 0 4px}
+.ap-fields label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted)}
+.ap-fields input,.ap-fields textarea{font-family:"JetBrains Mono",monospace;font-size:13px;width:100%;resize:vertical}
+.ap-fields label.wide{grid-column:1/-1}
+.ap-dedit .row-btns{margin:6px 0 2px;align-items:center}
+.ap-dedit .bad{color:#e5534b;font-size:12.5px}
+#sbanim{width:100%;margin-bottom:10px}
 .ap-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:10px}
 .ap-view{background:var(--editor);border:1px solid var(--line);border-radius:8px;max-height:420px;overflow:auto;min-height:160px}
 .ap-code{font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:6px 0;color:var(--c-txt)}

@@ -31,7 +31,7 @@ CH({
   name: { neutral: T('Pseudokod: algorytmy rozgałęzione', 'Pseudocode: branching algorithms'), bilety: T('Rozjazdy na torach: pseudokod z warunkami', 'Railway junctions: pseudocode with conditions'), odkrywca: T('W lewo czy w prawo? Pseudokod z warunkami', 'Left or right? Pseudocode with conditions'), plywak: T('Który styl? Pseudokod z warunkami', 'Which stroke? Pseudocode with conditions') },
   topic: T('jeżeli … to … w przeciwnym razie, zagnieżdżanie, porządkowanie trzech liczb, znaki, równanie kwadratowe', 'if … then … else, nesting, ordering three numbers, characters, the quadratic equation'),
   lessons: [
-    LES('pr-jezeli', T('Jeżeli … to … w przeciwnym razie', 'If … then … else'), {
+    LES('pr-jezeli', T('Jeżeli–to–w przeciwnym razie: przedziały, najbliższa liczba', 'If–then–else: ranges, the nearest number'), {
       theory: T(`<p>W pseudokodzie rozgałęzienie zapisujemy tak:</p>
 <pre class="plain">jeżeli warunek to
     instrukcje, gdy prawda
@@ -117,7 +117,7 @@ ${KEY('After the first two comparisons the largest number is already in c. The t
         BUG(2, SORT3, '    if b > c', '    if b < c', T('Drugie porównanie przesuwa większą liczbę na koniec – zamieniamy, gdy b > c.', 'The second comparison moves the larger number to the end – swap when b > c.'), { stdin: '9\n4\n6\n' }),
       ],
     }),
-    LES('pr-wybor', T('Wiele możliwości', 'Many options'), {
+    LES('pr-wybor', T('Wiele możliwości: pory roku, BMI, dni miesiąca', 'Many cases: seasons, BMI, days in a month'), {
       theory: T(`<p>Gdy możliwości jest wiele, piszemy łańcuch „jeżeli … w przeciwnym razie jeżeli …”. Przykład: pora roku z numeru miesiąca (1 – zima, 2 – wiosna, 3 – lato, 4 – jesień, przyjmując uproszczenie: XII–II zima, III–V wiosna, VI–VIII lato, IX–XI jesień).</p>
 ${REPR(PORA, { fn: 'pora_roku' })}
 <p>Warunki w łańcuchu mogą korzystać z tego, że wcześniejsze były fałszywe: w drugiej gałęzi wiemy już, że m nie jest 12 ani ≤ 2, więc wystarczy sprawdzić m ≤ 5.</p>
@@ -201,7 +201,7 @@ main
     print(pora_roku(1))`, 'if m == 12 or m <= 2', 'if m == 12 and m <= 2', T('Zima to grudzień LUB miesiące 1–2; „i” nigdy nie będzie prawdziwe.', 'Winter is December OR months 1–2; “and” is never true.')),
       ],
     }),
-    LES('pr-znaki', T('Warunki na znakach i równanie kwadratowe', 'Conditions on characters and the quadratic equation'), {
+    LES('pr-znaki', T('Rodzaje znaków i równanie kwadratowe', 'Character types and the quadratic equation'), {
       theory: T(`<p>Znaki (char) też porównujemy: litery mają kolejne kody, więc <code>'a' ≤ c ≤ 'z'</code> oznacza małą literę, a <code>'0' ≤ c ≤ '9'</code> – cyfrę. Języki mają też gotowe funkcje (w pseudokodzie: czyCyfra(c), czyWielka(c)…).</p>
 ${REPR(`func rodzaj_znaku(c: char) -> int
     if c >= '0' and c <= '9'

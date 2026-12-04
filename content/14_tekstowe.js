@@ -169,7 +169,7 @@ main
         print("nie")`, '        if s[i] != s[j]', '        if s[i] == s[j]', T('Palindrom psuje RÓŻNICA znaków, a nie ich zgodność.', 'A palindrome is broken by a DIFFERENCE of characters, not a match.')),
       ],
     }),
-    LES('tx-wzorzec', T('Wyszukiwanie wzorca', 'Pattern search'), {
+    LES('tx-wzorzec', T('Wyszukiwanie wzorca: naiwne, KMP, Boyer–Moore', 'Pattern search: naive, KMP, Boyer–Moore'), {
       theory: T(`<p>Szukamy wzorca <i>w</i> (długość m) w tekście <i>t</i> (długość n).</p>
 <p><b>Algorytm naiwny</b>: przykładamy wzorzec w każdym miejscu i = 0 … n − m i porównujemy znak po znaku. W najgorszym razie O(n·m).</p>
 ${REPR(NAIWNY, { fn: 'szukaj' })}
@@ -254,7 +254,7 @@ main
     print(szukaj("abrakadabra", "kad"))`, '        if j == m', '        if j == m - 1', T('Wzorzec pasuje, gdy zgodnych jest wszystkie m znaków.', 'The pattern matches when all m characters agree.')),
       ],
     }),
-    LES('tx-kody', T('Kompresja RLE i cyfry kontrolne', 'RLE compression and check digits'), {
+    LES('tx-kody', T('Kompresja RLE i cyfry kontrolne: PESEL, ISBN, Luhn', 'RLE compression and check digits: PESEL, ISBN, Luhn'), {
       theory: T(`<p><b>RLE</b> (<i>run-length encoding</i>) zastępuje ciąg powtórzeń liczbą i znakiem: <code>AAABBC → 3A2B1C</code>. Działa dobrze dla danych z długimi powtórzeniami (proste obrazy).</p>
 ${REPR(RLE, { fn: 'rle' })}
 <p><b>Cyfra kontrolna</b> wykrywa pomyłki przy przepisywaniu numeru. W numerze <b>PESEL</b> pierwsze 10 cyfr mnożymy przez wagi 1 3 7 9 1 3 7 9 1 3, sumujemy, a cyfra kontrolna to (10 − suma mod 10) mod 10.</p>

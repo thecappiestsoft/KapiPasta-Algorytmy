@@ -36,7 +36,7 @@ CH({
   name: { neutral: T('Implementacja algorytmów rekurencyjnych', 'Implementing recursive algorithms'), bilety: T('Archiwum biletów: rekurencja w praktyce', 'The ticket archive: recursion in practice'), odkrywca: T('Drzewo genealogiczne odkrywców: rekurencja', 'The explorers’ family tree: recursion'), plywak: T('Sztafeta wywołań: rekurencja w praktyce', 'A relay of calls: recursion in practice') },
   topic: T('rekurencja na tablicach, wyszukiwanie binarne, spamiętywanie, rekurencja a iteracja, przechodzenie drzewa (pre/in/post-order), DFS', 'recursion on arrays, binary search, memoisation, recursion vs iteration, tree traversal (pre/in/post-order), DFS'),
   lessons: [
-    LES('ri-tablice', T('Rekurencja na tablicach i wyszukiwanie binarne', 'Recursion on arrays and binary search'), {
+    LES('ri-tablice', T('Rekurencja na tablicach: suma, maksimum, wyszukiwanie binarne', 'Recursion on arrays: sum, maximum, binary search'), {
       theory: T(`<p>Tablicę też można przetwarzać rekurencyjnie: suma n elementów to suma pierwszych n − 1 elementów plus ostatni.</p>
 ${REPR(SUMA_R, { fn: 'suma' })}
 <p><b>Wyszukiwanie binarne</b> w posortowanej tablicy: patrzymy na środek; jeśli to szukana liczba – koniec, jeśli jest mniejsza – szukamy w prawej połowie, w przeciwnym razie – w lewej. To klasyczne <b>„dziel i zwyciężaj”</b>.</p>
@@ -98,7 +98,7 @@ main
     print(szukaj(t, 5, 0, 6))`, '    return szukaj(t, x, lewy, srodek - 1)', '    return szukaj(t, x, srodek + 1, prawy)', T('Gdy t[środek] > x, szukamy w LEWEJ połowie.', 'When t[middle] > x, search the LEFT half.')),
       ],
     }),
-    LES('ri-memo', T('Spamiętywanie i iteracja', 'Memoisation and iteration'), {
+    LES('ri-memo', T('Spamiętywanie: Fibonacci, schody, dwumian Newtona', 'Memoisation: Fibonacci, stairs, binomial coefficient'), {
       theory: T(`<p>Rekurencyjny Fibonacci liczy te same wartości wiele razy. <b>Spamiętywanie</b> (memoizacja) zapisuje każdy policzony wynik w tablicy – przy kolejnym zapytaniu od razu go zwracamy.</p>
 ${REPR(FIB_M, { fn: 'fib' })}
 <p>Każdy algorytm rekurencyjny da się zapisać <b>iteracyjnie</b> (pętlą). Iteracja nie zużywa stosu wywołań, rekurencja bywa krótsza i bliższa definicji matematycznej.</p>
@@ -156,7 +156,7 @@ main
     print(fib(10, m))`, '    m[n] = fib(n - 1, m) + fib(n - 2, m)', '    m[n] = fib(n - 1, m) + fib(n - 1, m)', T('Wyraz to suma dwóch poprzednich: n − 1 i n − 2.', 'A term is the sum of n − 1 and n − 2.')),
       ],
     }),
-    LES('ri-drzewa', T('Drzewa i grafy rekurencyjnie', 'Trees and graphs recursively'), {
+    LES('ri-drzewa', T('Drzewa i grafy: in-order, wysokość drzewa, DFS', 'Trees and graphs: in-order, tree height, DFS'), {
       theory: T(`<p><b>Drzewo binarne</b> zapisujemy w tablicach: klucz[v], lewy[v], prawy[v] (−1 = brak dziecka). Przechodzenie drzewa jest naturalnie rekurencyjne:</p>
 ${TABLE(['Metoda', 'Kolejność', 'Zastosowanie'], [['pre-order', 'węzeł, lewe, prawe', 'kopiowanie drzewa'], ['in-order', 'lewe, węzeł, prawe', 'w drzewie BST daje klucze rosnąco'], ['post-order', 'lewe, prawe, węzeł', 'usuwanie, obliczanie wyrażeń']])}
 ${REPR(DRZEWO, { fn: 'inorder' })}

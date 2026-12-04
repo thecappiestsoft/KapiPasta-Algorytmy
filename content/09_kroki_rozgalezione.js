@@ -12,7 +12,7 @@ CH({
   name: { neutral: T('Lista kroków: algorytmy rozgałęzione', 'List of steps: branching algorithms'), bilety: T('Bagaż i dopłaty: lista kroków z warunkami', 'Luggage and surcharges: steps with conditions'), odkrywca: T('Drogowskazy na szlaku: lista kroków z warunkami', 'Signposts on the trail: steps with conditions'), plywak: T('Kto na podium? Lista kroków z warunkami', 'Who makes the podium? Steps with conditions') },
   topic: T('„Jeżeli …, przejdź do Kn”, skoki w liście kroków, przedziały, punkt w prostokącie, podium', '“If …, go to Sn”, jumps in a list of steps, ranges, a point in a rectangle, the podium'),
   lessons: [
-    LES('kr-skoki', T('Skoki: „Jeżeli …, przejdź do Kn”', 'Jumps: “If …, go to Sn”'), {
+    LES('kr-skoki', T('Skoki warunkowe: znak liczby, podzielność', 'Conditional jumps: sign, divisibility'), {
       theory: T(`<p>W liście kroków rozgałęzienie zapisujemy krokiem warunkowym ze <b>skokiem</b>: „Jeżeli warunek, przejdź do Kx, w przeciwnym razie przejdź do Ky”. Gdy gałąź TAK się kończy, trzeba „przeskoczyć” gałąź NIE poleceniem „Przejdź do Kz”.</p>
 ${REPR(`main
     a: int = read_int()
@@ -120,7 +120,7 @@ main
     print(znak(-5))`, 'elif n < 0', 'elif n > 0', T('Druga gałąź ma rozpoznać liczby ujemne.', 'The second branch must detect negative numbers.')),
       ],
     }),
-    LES('kr-przedzialy', T('Przedziały i dopłaty', 'Ranges and surcharges'), {
+    LES('kr-przedzialy', T('Przedziały: opłaty, podatek, punkt w prostokącie', 'Ranges: fees, tax, a point in a rectangle'), {
       theory: T(`<p>Typowe zadanie z listą kroków: <b>cennik z progami</b>. Bagaż do 10 kg – bez dopłaty, do 20 kg – 50 zł, powyżej – 50 zł + 10 zł za każdy kilogram ponad 20.</p>
 ${REPR(BAGAZ, { fn: 'oplata_bagaz' })}
 ${TIP('Sprawdzaj progi: 10 kg (bez dopłaty), 11 kg (50 zł), 20 kg (50 zł), 21 kg (60 zł).')}`,
@@ -177,7 +177,7 @@ main
     print(oplata_bagaz(23))`, T('10 zł za każdy kilogram powyżej 20.', '10 for each kilogram above 20.'), { show: 'pseudo', alt: [['10 * (kg - 20)', 'kg * 10 - 200']] }),
       ],
     }),
-    LES('kr-podium', T('Podium i porównania wielu wartości', 'The podium and comparing many values'), {
+    LES('kr-podium', T('Porównania wielu wartości: podium, zwycięzca', 'Comparing many values: podium, winner'), {
       theory: T(`<p>Przy kilku wartościach kroki warunkowe łączymy w łańcuchy. Przykład: miejsce zawodnika z czasem t na tle dwóch rywali (czasy a i b) – im mniejszy czas, tym lepiej.</p>
 ${REPR(`func miejsce(t: int, a: int, b: int) -> int
     m: int = 1

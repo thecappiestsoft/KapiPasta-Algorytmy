@@ -32,7 +32,7 @@ function fillInserts(root) {
 function lessonView() {
   const C = course(), ch = C[V.ci], L = ch && ch.lessons[V.li]; if (!L) { V.view = 'welcome'; return welcomeView(); }
   const ts = stageTasks(L), lp = lessonProg(L);
-  const head = `<div class="crumb">// ${esc(chName(ch))} › ${fname(V.ci, V.li, L)}</div><h1>${chIcon(ch)} ${W().les} ${V.ci + 1}.${V.li + 1}: ${esc(L.title)}</h1>
+  const head = `<div class="crumb">// ${esc(chName(ch))} › ${esc(fname(V.ci, V.li, L))}</div><h1>${chIcon(ch)} ${W().les} ${V.ci + 1}.${V.li + 1}: ${esc(L.title)}</h1>
 <div class="lesson-nav"><button class="${V.phase === 'theory' ? 'on' : ''}" data-act="phase" data-a="theory">📖 ${tr('theory')}</button><button class="${V.phase !== 'theory' ? 'on' : ''}" data-act="phase" data-a="tasks">🧩 ${tr('tasks')} (${lp.d}/${lp.n})</button></div>`;
   if (V.phase === 'theory') {
     let h = `<div class="readme">${L.theory}</div>`;
@@ -261,7 +261,8 @@ function sandboxView() {
 <div class="code"><div class="code-head">${fileIco(kaFile())} <span>${esc(kaFile())}</span><span class="sp"></span><button class="btn sm ghost" data-act="sbreset2">${tr('reset')}</button></div>${editorHtml('ed', SB.code, 14, LANGHL[S.course])}</div>
 <label class="lbl">⌨ ${tr('stdin')}</label><textarea class="inp" id="sbin" rows="2" placeholder="${esc(tr('stdinPh'))}">${esc(SB.stdin || '')}</textarea>
 <div class="row-btns"><button class="btn pri" data-act="sbrun" style="color:#fff">▶ ${tr('runProg')}</button></div>
-${SB.busy ? busyWin() : ''}${SB.out ? consoleWin(SB.out, { main: kaFile() }) : ''}</div>`;
+${SB.busy ? busyWin() : ''}${SB.out ? consoleWin(SB.out, { main: kaFile() }) : ''}
+${sbAnimHtml()}</div>`;
 }
 async function sbRun() { if (!engine()) return; syncEditor(); SB.busy = true; S.sbRuns++; checkBadges(); save(); renderMain(); SB.out = await E.script({ [kaFile()]: SB.code }, kaFile(), SB.stdin || ''); SB.busy = false; renderMain(); }
 function sbTests() { return sbRun(); }
@@ -273,6 +274,18 @@ function syncEditor() {
 }
 /* ---------- odpowiedzi ---------- */
 function bugAnswer(n) { const t = curTask(), A = V.ans[t.id]; const node = (t._lineNode || {})[n + 1]; if (node && Seal.h(t.id, node) === t.lh) { A.badMsg = null; good(t, A); } else { A.wrong = (A.wrong || []).concat(n); bad(t, A); } renderMain(); }
+/* ---------- animacja przykładu z własnymi danymi ---------- */
+const EXSRC = {}; // klucz przykładu → źródło ze zmienionymi danymi (na czas sesji)
+function mountEx(el, ex, key) {
+  KA.mountPlayer(el, { src: EXSRC[key] || ex.ka, origSrc: ex.ka, onSrc: s => { if (s) EXSRC[key] = s; else delete EXSRC[key]; }, fn: ex.fn, stdin: ex.stdin || '', viz: ex.viz, L: S.course, Lname: CINFO[S.course].name, lg: flowWords(), hl: (c, l) => hl(c, l), tab: ex.tab || V.ptab || 'code', speed: V.pspeed || 1, openData: !!EXSRC[key] || V.view === 'sandbox' });
+}
+function sbAnimEx() { if (!SB.anim) return null; const [ci, li, i] = SB.anim.split(':').map(Number); const L = ((course()[ci] || {}).lessons || [])[li]; return L && L.ex && L.ex[i]; }
+function sbAnimHtml() {
+  const C = course(); let opts = '';
+  C.forEach((ch, ci) => { let g = ''; ch.lessons.forEach((L, li) => (L.ex || []).forEach((ex, i) => { const k = `${ci}:${li}:${i}`; const cap = String(ex.title || ex.cap || '').replace(/<[^>]+>/g, '').slice(0, 70); g += `<option value="${k}" ${SB.anim === k ? 'selected' : ''}>${ci + 1}.${li + 1} ${esc(L.title)}${cap ? ' – ' + esc(cap) : ''}</option>`; })); if (g) opts += `<optgroup label="${ci + 1}. ${esc(chName(ch))}">${g}</optgroup>`; });
+  return `<h2>🎬 ${tr('sbAnim')}</h2><p class="muted">${tr('sbAnimD')}</p><select class="inp" id="sbanim"><option value="">— ${tr('sbAnimPick')} —</option>${opts}</select>${sbAnimEx() ? `<div class="algo-player" data-sbex="1"></div>` : ''}`;
+}
+document.addEventListener('change', e => { if (e.target && e.target.id === 'sbanim') { SB.anim = e.target.value || null; renderMain(); } });
 /* ---------- po wyrenderowaniu ---------- */
 function afterRender() {
   { const t = V.view === 'lesson' && V.phase === 'tasks' && !document.hidden ? curTask() : null; const id = t ? t.id : null; if (id !== TT.id || !id) timeTick(id); }
@@ -280,8 +293,9 @@ function afterRender() {
   fillInserts(document);
   if (V.view === 'lesson' && V.phase === 'theory') {
     const L = course()[V.ci].lessons[V.li];
-    document.querySelectorAll('.algo-player[data-ex]').forEach(el => { const ex = L.ex[+el.dataset.ex]; if (!ex || el.dataset.player) return; KA.mountPlayer(el, { src: ex.ka, fn: ex.fn, stdin: ex.stdin || '', viz: ex.viz, L: S.course, Lname: CINFO[S.course].name, lg: flowWords(), hl: (c, l) => hl(c, l), tab: ex.tab || V.ptab || 'code', speed: V.pspeed || 1 }); });
+    document.querySelectorAll('.algo-player[data-ex]').forEach(el => { const ex = L.ex[+el.dataset.ex]; if (!ex || el.dataset.player) return; mountEx(el, ex, `${S.course}:${L.id}:${el.dataset.ex}`); });
   }
+  if (V.view === 'sandbox') { const el = document.querySelector('.algo-player[data-sbex]'); const ex = sbAnimEx(); if (el && ex && !el.dataset.player) mountEx(el, ex, 'sb:' + SB.anim); }
   if (V.view === 'lesson' && V.phase === 'tasks') { const t = curTask(); if (t && t.t === 'flow') { fbDraw(); fbEvents(); } if (t && t.t === 'order') orderDnD(); }
 }
 function orderDnD() {
@@ -296,7 +310,7 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el) return; const a = el.dataset.a;
   switch (el.dataset.act) {
     case 'rtab': { V.rtab = a; const box = el.closest('.rtabs'); box.querySelectorAll('[data-act="rtab"]').forEach(b => b.classList.toggle('on', b === el)); box.querySelectorAll('.rpane').forEach(p => { p.hidden = p.dataset.pane !== a; }); break; }
-    case 'tryka': { const L = course()[V.ci].lessons[V.li]; const ex = L.ex[+a]; try { SB.code = KA.emit(KA.compile(ex.ka), S.course).code; SB.lang = S.course; SB.stdin = ex.stdin || ''; SB.out = null; } catch (x) { } go('sandbox'); break; }
+    case 'tryka': { const L = course()[V.ci].lessons[V.li]; const ex = L.ex[+a]; try { SB.code = KA.emit(KA.compile(ex.ka), S.course).code; SB.lang = S.course; SB.stdin = ex.stdin || ''; SB.out = null; SB.anim = `${V.ci}:${V.li}:${a}`; } catch (x) { } go('sandbox'); break; }
     case 'ordmv': { const [i, d] = a.split('|').map(Number); ordMove(i, d); break; }
     case 'checkorder': checkOrder(); break;
     case 'checkflow': checkFlow(); break;
