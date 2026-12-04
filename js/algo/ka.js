@@ -386,7 +386,7 @@
       }
     }
     call(fn, args, node) {
-      if (++this.depth > 3000) throw new RunErr('stack', 'Stack overflow', node);
+      if (++this.depth > 900) throw new RunErr('stack', 'Stack overflow', node);
       this.calls++;
       const fr = { fn, scopes: [new Map()] }; fn.params.forEach((p, i) => fr.scopes[0].set(p.n, { t: p.t, v: args[i] }));
       this.stack.push(fr);
@@ -396,7 +396,7 @@
         if (r instanceof RET) { this.depth--; this.stack.pop(); return r.v; }
         this.step(fn.id + ':end');
         this.depth--; this.stack.pop(); return undefined;
-      } catch (e) { if (!(e instanceof RunErr)) { this.depth--; this.stack.pop(); } throw e; }
+      } catch (e) { if (e instanceof RangeError) throw new RunErr('stack', 'Stack overflow', node); if (!(e instanceof RunErr)) { this.depth--; this.stack.pop(); } throw e; }
     }
     lookup(n) { const fr = this.frame(); for (let i = fr.scopes.length - 1; i >= 0; i--) if (fr.scopes[i].has(n)) return fr.scopes[i].get(n); throw new RunErr('internal', 'unknown ' + n); }
     block(B) {

@@ -8,6 +8,9 @@
 const CS = G.CS;
 const { N, Obj, Arr, Coll, EnumVal, KVP, Fn, MRef, Multi, TypeObj, TypeVal, Ref, Tup, CsThrow, CsError, Interp, mk, num, tname } = CS;
 const P = Interp.prototype;
+// Metody nadpisywane przez ten plik działają tylko w trybie it.cpp – inne języki (C#, Java) w tej samej stronie
+// muszą dostać oryginał. Bez tego np. string.Substring w C# przestawał działać po załadowaniu silnika.
+const __ORIG_CPP = {}; Object.getOwnPropertyNames(P).forEach(k => { __ORIG_CPP[k] = P[k]; });
 const NOPE = Interp.NOPE;
 const S = v => typeof v === 'string';
 const INTS = CS.INTS;
@@ -1116,4 +1119,6 @@ P.getStaticMember = function (tn, n, e, fr, soft) {
 CS.cppEnumScoped = (it) => { for (const [, E] of it.enums) if (E.decl && E.decl.cppScoped) E.cppScoped = true; };
 
 CS.cppInstall = function (it) { it.cin = { s: (it.opts.stdin || '').replace(/\r/g, ''), p: 0, shown: 0 }; };
+// tryb KapiC++: nadpisane metody wspólnego interpretera wywołują oryginał, gdy interpreter nie jest w trybie KapiC++
+Object.getOwnPropertyNames(P).forEach(k => { const o = __ORIG_CPP[k], impl = P[k]; if (typeof o === 'function' && typeof impl === 'function' && impl !== o && !impl.__guarded) { const g = function () { return this.cpp ? impl.apply(this, arguments) : o.apply(this, arguments); }; g.__guarded = true; P[k] = g; } });
 })(typeof window !== 'undefined' ? window : globalThis);
